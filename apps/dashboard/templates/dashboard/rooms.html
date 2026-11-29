@@ -16,7 +16,7 @@
     </div>
     <div class="rooms-header-actions">
       <span class="rooms-total">{{ page_obj.paginator.count }} room{{ page_obj.paginator.count|pluralize }}</span>
-      <a href="{% url 'dashboard' %}" class="room-create-button" type="button">Add room</a>
+      <a href="{% url 'admin_room_create' %}" class="room-create-button">Add room</a>
     </div>
   </header>
 

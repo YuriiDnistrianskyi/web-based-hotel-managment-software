@@ -1,0 +1,71 @@
+{% extends "admin.html" %}
+{% load static %}
+
+{% block title %}Add room | Hotel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/rooms.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="rooms-page room-create-page">
+  <header class="rooms-header">
+    <div>
+      <p class="rooms-eyebrow">ROOM MANAGEMENT</p>
+      <h2 class="rooms-title">Add a room</h2>
+      <p class="rooms-subtitle">Add the room details and upload a photo.</p>
+    </div>
+  </header>
+
+  <form class="room-create-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-field form-field--wide">
+      <span class="field-label">Room photo</span>
+      <label class="image-dropzone" for="{{ form.image.id_for_label }}" id="image-dropzone">
+        {{ form.image }}
+        <span class="dropzone-icon" aria-hidden="true">&#8681;</span>
+        <span class="dropzone-title">Drag and drop an image here</span>
+        <span class="dropzone-hint">or click to browse &middot; JPG, PNG, WEBP</span>
+        <img class="image-preview" id="image-preview" alt="Selected room photo preview">
+      </label>
+      {% for error in form.image.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="room-form-grid">
+      <div class="form-field">
+        {{ form.number.label_tag }}{{ form.number }}
+        {% for error in form.number.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.capacity.label_tag }}{{ form.capacity }}
+        {% for error in form.capacity.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.price.label_tag }}{{ form.price }}
+        {% for error in form.price.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.type.label_tag }}{{ form.type }}
+        {% for error in form.type.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+      <div class="form-field">
+        {{ form.status.label_tag }}{{ form.status }}
+        {% for error in form.status.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>    
+      <div class="form-field form-field--wide">
+        {{ form.discription.label_tag }}{{ form.discription }}
+        {% for error in form.discription.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>
+    </div>
+    <div class="room-form-actions">
+      <a class="room-cancel-button" href="{% url 'admin_rooms' %}">Cancel</a>
+      <button class="room-create-button" type="submit">Create room</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'dashboard/js/room_create.js' %}"></script>
+{% endblock %}

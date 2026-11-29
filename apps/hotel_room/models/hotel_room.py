@@ -15,7 +15,7 @@ class HotelRoom(models.Model):
         statusId int [not null, ref: > RoomStatusType.id]
     """
 
-    number = models.CharField(max_length=10)
+    number = models.CharField(max_length=10, unique=True)
     discription = models.TextField(
         null=True,
         blank=True
