@@ -60,9 +60,17 @@
             <div class="price">{{ room.price|floatformat:0 }} &#8372; <span>/ night</span></div>
             <a href="{% url 'admin_room_edit' room.id %}" class="btn">Edit</a>
           </div>
-          <div class="room-footer">
-            <a href="{% url 'admin_room_edit' room.id %}" class="btn">Vacant</a>
-            <a href="{% url 'admin_room_edit' room.id %}" class="btn">Occupied</a>
+          <div class="room-status-actions">
+            <div class="room-status-button room-status-button--make">Make:</div>
+            {% for status in room_statuses %}
+              {% if room.status.title != status %}
+              <form method="post" action="{% url 'admin_room_status_edit' room.id status %}"
+                onsubmit="return confirm('Are you sure you want to make {{ status|escapejs }} hotel room {{ room.number|escapejs }}?')" >
+                {% csrf_token %}
+                <button class="room-status-button room-status-button--{{ status|slugify }}" type="submit">{{ status }}</button>
+              </form>
+              {% endif %}
+            {% endfor %}
           </div>
         </div>
       </article>

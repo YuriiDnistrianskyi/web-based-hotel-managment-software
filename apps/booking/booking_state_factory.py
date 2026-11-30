@@ -26,4 +26,4 @@ class BookingStateFactory:
         if state is None:
             raise ValueError(f"Uknow booking status: {status_title}")
 
-        return state
+        return state()

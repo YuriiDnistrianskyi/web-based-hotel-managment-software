@@ -60,6 +60,18 @@
 .price { color: #1f5238; font-size: 1.3rem; font-weight: 700; }
 .price span { color: #738078; font-size: .85rem; font-weight: 400; }
 .room .btn { padding: 10px 18px; font-size: .9rem; text-decoration: none; }
+.room-status-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.room-status-actions form { margin: 0; }
+.room-status-button { min-height: 36px; padding: 7px 9px; border: 0; border-radius: 9px; font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.room-status-button--make { color: #1d2a22; }
+.room-status-button:hover { transform: translateY(-1px); }
+.room-status-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.room-status-button--vacant { background: #e1f3e8; color: #1f7a45; }
+.room-status-button--vacant:hover { background: #d3ebdc; }
+.room-status-button--occupied { background: #fdf3dc; color: #9a6b00; }
+.room-status-button--occupied:hover { background: #f8e9c5; }
+.room-status-button--unavailable { background: #fdecea; color: #c0392b; }
+.room-status-button--unavailable:hover { background: #f8d9d5; }
 
 .room-create-page { max-width: 1120px; }
 .room-create-page .rooms-header { justify-content: center; margin-bottom: 30px; text-align: center; }

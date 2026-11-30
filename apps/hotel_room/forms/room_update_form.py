@@ -27,3 +27,13 @@ class RoomUpdateForm(forms.ModelForm):
             }),
             'type': forms.Select()
         }
+
+    def clean(self):
+        try:
+            cleaned_data = super().clean()
+            number = int(cleaned_data.get('number'))
+            if number <= 0:
+                raise forms.ValidationError('The number must be positive')
+            return cleaned_data
+        except ValueError:
+            raise forms.ValidationError('Cannot convert the number')

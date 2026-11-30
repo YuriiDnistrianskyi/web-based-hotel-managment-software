@@ -1,3 +1,7 @@
+from django.db import transaction
+
+from apps.booking.booking_state_factory import BookingStateFactory
+from apps.booking.constants.const_booking_status import ConstBookingStatus
 from apps.booking.repositories.booking_repository import BookingRepository
 from apps.hotel_room.constants import ConstRoomStatus
 from apps.hotel_room.models.hotel_room import HotelRoom
@@ -41,6 +45,7 @@ class HotelRoomService(BaseService[HotelRoom]):
 
         return rooms
 
+    @transaction.atomic
     def update(self, obj_id, **validation_data):
         obj = self._rep.get_by_id(obj_id=obj_id)
         old_image = obj.image
@@ -57,14 +62,27 @@ class HotelRoomService(BaseService[HotelRoom]):
 
         return result
 
-    def make_vacant(self, room: HotelRoom):
+    @transaction.atomic
+    def make_vacant(self, room_id: int):
+        room = self._rep.get_by_id(obj_id=room_id)
         room.status = self.__room_status_rep.get_by_title(ConstRoomStatus.VACANT)
+
+        bookings = self.__booking_rep.get(
+            hotel_room=room,
+            status__title=ConstBookingStatus.INPROGRESS
+        )
+        for booking in bookings:
+            state = BookingStateFactory.create(booking)
+            state.complet(booking=booking)
+
         self._rep.update(room)
 
-    def make_occupied(self, room: HotelRoom):
+    def make_occupied(self, room_id: int):
+        room = self._rep.get_by_id(obj_id=room_id)
         room.status = self.__room_status_rep.get_by_title(ConstRoomStatus.OCCUPIED)
         self._rep.update(room)
     
-    def make_unavailable(self, room: HotelRoom):
+    def make_unavailable(self, room_id: int):
+        room = self._rep.get_by_id(obj_id=room_id)
         room.status = self.__room_status_rep.get_by_title(ConstRoomStatus.UNAVAILABLE)
         self._rep.update(room)

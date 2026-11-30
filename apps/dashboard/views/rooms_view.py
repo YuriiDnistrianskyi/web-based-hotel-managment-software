@@ -1,3 +1,5 @@
+from django.db.models import IntegerField
+from django.db.models.functions import Cast
 from django.views.generic import ListView
 
 from apps.hotel_room.constants.const_room_status import ConstRoomStatus
@@ -24,7 +26,8 @@ class RoomsView(AdminRequiredMixin, ListView):
     def get_queryset(self):
         filters = self.get_filters()
         rooms = hotel_room_service.get(**filters)
-        return rooms
+        return rooms.order_by(Cast('number', output_field=IntegerField()), 'number')
+    
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
