@@ -1,4 +1,5 @@
 from apps.booking.repositories.booking_repository import BookingRepository
+from apps.hotel_room.constants import ConstRoomStatus
 from apps.hotel_room.models.hotel_room import HotelRoom
 from apps.hotel_room.repositories.hotel_room_repository import HotelRoomRepository
 from apps.hotel_room.repositories.room_status_repository import RoomStatusRepository
@@ -39,3 +40,31 @@ class HotelRoomService(BaseService[HotelRoom]):
             rooms = rooms.exclude(id__in=busy_rooms)
 
         return rooms
+
+    def update(self, obj_id, **validation_data):
+        obj = self._rep.get_by_id(obj_id=obj_id)
+        old_image = obj.image
+        new_image = validation_data.get('image')
+
+        if new_image is False:
+            validation_data['image'] = None
+            new_image = None
+
+        result = super().update(obj_id, **validation_data)
+
+        if new_image is None or old_image and new_image and old_image != new_image:
+            old_image.delete(save=False)
+
+        return result
+
+    def make_vacant(self, room: HotelRoom):
+        room.status = self.__room_status_rep.get_by_title(ConstRoomStatus.VACANT)
+        self._rep.update(room)
+
+    def make_occupied(self, room: HotelRoom):
+        room.status = self.__room_status_rep.get_by_title(ConstRoomStatus.OCCUPIED)
+        self._rep.update(room)
+    
+    def make_unavailable(self, room: HotelRoom):
+        room.status = self.__room_status_rep.get_by_title(ConstRoomStatus.UNAVAILABLE)
+        self._rep.update(room)

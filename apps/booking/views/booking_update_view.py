@@ -14,7 +14,7 @@ class BookingUpdateView(UserRequiredMixin, UpdateView):
     form_class = BookingUpdateForm
     template_name = 'booking/edit.html'
 
-    def get_query(self):
+    def get_queryset(self):
         return booking_service.get(user_id=self.request.user.id)
 
     def form_valid(self, form):
