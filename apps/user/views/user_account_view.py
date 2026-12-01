@@ -8,13 +8,18 @@ from apps.user.role_required import role_required
 
 
 @login_required
-@role_required(ConstUserRole.USER)
+@role_required(ConstUserRole.USER, ConstUserRole.ADMIN)
 def user_account_view(request):
-    bookings = booking_service.get(
-        user=request.user,
-        status__title=ConstBookingStatus.COMPLETED
-    ).count()
+    is_admin = request.user.get_role() == ConstUserRole.ADMIN
+    bookings = 0
+    if not is_admin:
+        bookings = booking_service.get(
+            user=request.user,
+            status__title=ConstBookingStatus.COMPLETED
+        ).count()
 
     return render(request, "user/account.html", {
-        "successful_bookings" : bookings
+        "successful_bookings": bookings,
+        "is_admin": is_admin,
+        "layout_template": "admin.html" if is_admin else "base.html",
     })

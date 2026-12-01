@@ -43,6 +43,12 @@
         </a>
       </li>
       <li>
+        <a href="{% url 'account' %}"
+           class="{% if request.resolver_match.url_name == 'account' %}active{% endif %}">
+          Account
+        </a>
+      </li>
+      <li>
         <a href=""
            class="{% if request.resolver_match.url_name == 'admin_bookings' %}active{% endif %}">
           Statistics

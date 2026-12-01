@@ -249,3 +249,66 @@
         align-items: stretch;
     }
 }
+
+.account-page--admin {
+    --card-bg: #191d1b;
+    --card-border: #29302d;
+    --text-muted: #9aa5a0;
+    --divider: #29302d;
+    --accent: #1f5238;
+    --bonus-bg: #191d1b;
+    --bonus-border: #29302d;
+    --bonus-text: #fff;
+    --danger: #ffaaaa;
+    --danger-hover: #912018;
+    --danger-bg: #241b1b;
+    --danger-border: #713c3c;
+}
+
+.account-page--admin .page-header,
+.account-page--admin .account {
+    --card-bg: #191d1b;
+    --card-border: #29302d;
+    --card-radius: 12px;
+    --card-padding: 24px;
+    --text-muted: #9aa5a0;
+    --divider: #29302d;
+    --accent: #1f5238;
+    --accent-hover: #3f8f63;
+    --bonus-bg: #191d1b;
+    --bonus-border: #29302d;
+    --bonus-text: #fff;
+    --danger: #ffaaaa;
+    --danger-hover: #912018;
+    --danger-bg: #241b1b;
+    --danger-border: #713c3c;
+    max-width: 720px;
+}
+.account-page--admin .page-header h2 { color: #fff; }
+.account-page--admin .page-header p,
+.account-page--admin .profile-info p,
+.account-page--admin .info-row dt,
+.account-page--admin .danger-card p { color: var(--text-muted); }
+.account-page--admin .account-card,
+.account-page--admin .stat-card { background: var(--card-bg); border-color: var(--card-border); }
+.account-page--admin .account-card-header h3,
+.account-page--admin .profile-info h3,
+.account-page--admin .info-row dd,
+.account-page--admin .stat-value { color: #fff; }
+.account-page--admin .avatar { background: #1f5238; }
+.account-page--admin .account-role { margin-left: auto; padding: 7px 11px; border: 1px solid #355c43; border-radius: 999px; background: #203629; color: #c9f0d5; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.account-page--admin .account-actions { align-items: center; }
+.account-page--admin .account-actions form,
+.account-page--admin .danger-card form { margin: 0; }
+.account-page--admin .btn-primary { background: #1f5238; color: #fff; }
+.account-page--admin .btn-primary:hover { transform: translateY(-2px); background: #3f8f63; }
+.account-page--admin .btn-logout { background: #b42318; color: #fff; }
+.account-page--admin .btn-logout:hover { transform: translateY(-2px); background: #912018; }
+.account-page--admin .danger-card h3 { color: #ffaaaa; }
+.account-page--admin .btn-danger { background: #b42318; color: #fff; }
+.account-page--admin .btn-danger:hover { background: #912018; }
+
+@media (max-width: 520px) {
+    .account-page--admin .account-role { margin: 0; }
+    .account-page--admin .account-actions { align-items: stretch; }
+}
