@@ -1,0 +1,69 @@
+{% extends "admin.html" %}
+{% load static %}
+
+{% block title %}Users | Hotel{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'user/css/users.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="users-page">
+  <header class="users-header">
+    <div>
+      <h2 class="users-title">Users</h2>
+      <p class="users-subtitle">View customers and their activity</p>
+    </div>
+    <div class="users-total">{{ page_obj.paginator.count }} user{{ page_obj.paginator.count|pluralize }}</div>
+  </header>
+
+  <nav class="users-sort" aria-label="Sort users">
+    <form class="user-search" method="get" role="search">
+      <label class="users-sort-label" for="user-email-search">Search by email</label>
+      <div class="search-control">
+        <input id="user-email-search" type="search" name="email" value="{{ request.GET.email }}" placeholder="Enter email address" autocomplete="email">
+        <button class="search-button" type="submit">Search</button>
+      </div>
+    </form>
+    <div class="users-sort-controls" aria-label="Sort users">
+      <span class="users-sort-label">Sort by</span>
+      <div class="sort-options">
+        <a class="sort-button {% if request.GET.sort == 'bookings' %}is-active{% endif %}" href="{% if request.GET.sort == 'bookings' %}?sort={% else %}?sort=bookings{% endif %}">Number of bookings <span aria-hidden="true">&darr;</span></a>
+        <a class="sort-button {% if request.GET.sort == 'bonuses' %}is-active{% endif %}" href="{% if request.GET.sort == 'bonuses' %}?sort={% else %}?sort=bonuses{% endif %}">Bonuses <span aria-hidden="true">&darr;</span></a>
+      </div>
+    </div>
+  </nav>
+  <section class="user-grid" aria-label="User list">
+    {% for profile in users %}
+      <article class="user-card">
+        <div class="user-card-top">
+          <h3 class="user-name">{{ profile.first_name }} {{ profile.last_name }}</h3>
+          <div class="user-avatar" aria-hidden="true">{{ profile.first_name|slice:":1"|upper }}{{ profile.last_name|slice:":1"|upper }}</div>
+        </div>
+        <p class="user-email">{{ profile.email }}</p>
+        <div class="user-contact">
+          <span>{{ profile.phone|default:"No phone provided" }}</span>
+        </div>
+        <div class="user-metrics">
+          <div class="metric">
+            <span class="metric-label">Bookings</span>
+            <strong>{{ profile.bookings.count }}</strong>
+            <span class="metric-unit">total</span>
+          </div>
+          <div class="metric metric--bonus">
+            <span class="metric-label">Bonuses</span>
+            <strong>{{ profile.bonuses }}</strong>
+            <span class="metric-unit">points</span>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="users-empty">
+        <span aria-hidden="true">&#8981;</span>
+        <h3>No users found</h3>
+        <p>New accounts will appear here.</p>
+      </div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}
