@@ -6,14 +6,12 @@ from .base_state import BaseState
 
 
 class ConfirmedState(BaseState):
-    def start(booking: Booking):
+    def start(self, booking: Booking):
         booking.status = booking_status_rep.get_by_title(
             title = ConstBookingStatus.INPROGRESS
         )
-        booking.save()
 
-    def cancel(booking: Booking):
+    def cancel(self, booking: Booking):
         booking.status = booking_status_rep.get_by_title(
             title= ConstBookingStatus.CANCELLED
         )
-        booking.save()

@@ -10,10 +10,8 @@ class InProgressState(BaseState):
         booking.status = booking_status_rep.get_by_title(
             title=ConstBookingStatus.COMPLETED
         )
-        booking.save()
     
-    def cancel(booking: Booking):
-        booking.status = booking_status_rep.get_ty_title(
+    def cancel(self, booking: Booking):
+        booking.status = booking_status_rep.get_by_title(
             title=ConstBookingStatus.CANCELLED
         )
-        booking.save()
