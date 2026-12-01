@@ -20,7 +20,19 @@
     </div>
   </header>
 
+  <section class="rooms-search-panel" aria-label="Search rooms">
+    <form class="rooms-number-search" method="get">
+      <label for="room-number">Search by number</label>
+      <input id="room-number" class="rooms-filter-search" type="search" name="number" value="{{ room_number }}" placeholder="Enter room number">
+      {% if room_status %}<input type="hidden" name="status" value="{{ room_status }}">{% endif %}
+      {% if room_type %}<input type="hidden" name="type" value="{{ room_type }}">{% endif %}
+      <button class="rooms-search-button" type="submit">Search</button>
+    </form>
+  </section>
+
   <form class="rooms-filter" method="get">
+    {% if room_number %}<input type="hidden" name="number" value="{{ room_number }}">{% endif %}
+    
     <label for="room-status">Filter by status</label>
     <select id="room-status" name="status" onchange="this.form.submit()">
       <option value="">All statuses</option>
@@ -87,11 +99,11 @@
   {% if is_paginated %}
     <nav class="rooms-pagination" aria-label="Room pages">
       {% if page_obj.has_previous %}
-        <a href="?{% if selected_status %}status={{ selected_status }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">Previous</a>
+        <a href="?{% if room_status %}status={{ room_status|urlencode }}&amp;{% endif %}{% if room_type %}type={{ room_type|urlencode }}&amp;{% endif %}{% if room_number %}number={{ room_number|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">Previous</a>
       {% endif %}
       <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
       {% if page_obj.has_next %}
-        <a href="?{% if selected_status %}status={{ selected_status }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">Next</a>
+        <a href="?{% if room_status %}status={{ room_status|urlencode }}&amp;{% endif %}{% if room_type %}type={{ room_type|urlencode }}&amp;{% endif %}{% if room_number %}number={{ room_number|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">Next</a>
       {% endif %}
     </nav>
   {% endif %}

@@ -35,8 +35,15 @@
 }
 
 .rooms-filter label { color: #dce4df; font-size: .9rem; font-weight: 650; }
+.rooms-search-panel { margin-bottom: 12px; padding: 16px 20px; border: 1px solid #29302d; border-radius: 14px; background: #191d1b; }
+.rooms-number-search { display: flex; align-items: center; gap: 14px; }
 .rooms-filter select { min-width: 210px; padding: 10px 38px 10px 13px; border: 1px solid #3b4540; border-radius: 9px; background: #222725; color: #fff; font: inherit; cursor: pointer; }
-.rooms-filter select:focus-visible, .filter-reset:focus-visible, .rooms-empty a:focus-visible { outline: 2px solid var(--rooms-green); outline-offset: 3px; }
+.rooms-filter-search { width: min(290px, 42vw); min-width: 0; min-height: 39px; padding: 0 12px; border: 1px solid #3b4540; border-radius: 9px; background: #222725; color: #fff; font: inherit; font-size: .85rem; }
+.rooms-filter-search::placeholder { color: #9aa5a0; }
+.rooms-filter select:focus-visible, .rooms-filter-search:focus-visible, .filter-reset:focus-visible, .rooms-empty a:focus-visible { outline: 2px solid var(--rooms-green); outline-offset: 3px; }
+.rooms-search-button { min-height: 42px; padding: 0 16px; border: 1px solid #377b55; border-radius: 9px; background: #1f5238; color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.rooms-search-button:hover { background: #3f8f63; }
+.rooms-search-button:focus-visible { outline: 2px solid var(--rooms-green); outline-offset: 3px; }
 .filter-reset { color: var(--rooms-green); font-size: .88rem; text-decoration: none; }
 .filter-reset:hover { text-decoration: underline; }
 .filter-clear { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 7px; padding: 0 14px; border: 1px solid #46564c; border-radius: 9px; background: #25352b; color: #d9f3e2; font-size: .88rem; font-weight: 650; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
@@ -124,7 +131,8 @@
   .room-create-page .rooms-header { align-items: center; }
   .rooms-header-actions { width: 100%; flex-wrap: wrap; }
   .rooms-filter { align-items: stretch; flex-direction: column; }
-  .rooms-filter select { width: 100%; }
+  .rooms-number-search { align-items: stretch; flex-direction: column; }
+  .rooms-filter select, .rooms-search-panel .rooms-filter-search, .rooms-search-button { width: 100%; }
   .rooms-pagination { gap: 10px; flex-wrap: wrap; }
   .rooms-pagination a { padding: 9px 14px; font-size: .85rem; }
   .room-create-form { padding: 20px; }

@@ -24,7 +24,7 @@ class HotelRoomService(BaseService[HotelRoom]):
         self.__room_type_rep = room_type_rep
         self.__booking_rep = booking_rep
 
-    def get(self, **filters):
+    def get(self, **filters): #
         rooms = self._rep.get()
 
         if filters.get("status"):
@@ -33,6 +33,8 @@ class HotelRoomService(BaseService[HotelRoom]):
             rooms = rooms.filter(type=self.__room_type_rep.get_by_title(filters["type"]))
         if filters.get("capacity"):
             rooms = rooms.filter(capacity__gte=filters["capacity"])
+        if filters.get("number__icontains"):
+            rooms = rooms.filter(number__icontains=filters["number__icontains"])
         if filters.get("price_max"):
             rooms = rooms.filter(price__lte=filters["price_max"])
 

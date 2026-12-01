@@ -18,9 +18,11 @@ class RoomsView(AdminRequiredMixin, ListView):
     def get_filters(self):
         status = self.request.GET.get('status')
         room_type = self.request.GET.get('type')
+        number = self.request.GET.get('number', '').strip()
         return {
             'status': status,
             'type': room_type,
+            'number__icontains': number,
         }
 
     def get_queryset(self):
@@ -36,5 +38,6 @@ class RoomsView(AdminRequiredMixin, ListView):
             "room_types": ConstRoomType.TYPES,
             "room_status": self.request.GET.get('status', ''),
             "room_type": self.request.GET.get('type', ''),
+            "room_number": self.request.GET.get('number', '').strip(),
         })
         return context
