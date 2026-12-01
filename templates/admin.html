@@ -31,7 +31,7 @@
         </a>
       </li>
       <li>
-        <a href=""
+        <a href="{% url 'admin_bookings' %}"
            class="{% if request.resolver_match.url_name == 'admin_bookings' %}active{% endif %}">
           Bookings
         </a>
@@ -44,10 +44,10 @@
       </li>
       <li>
         <a href=""
-           class="{% if request.resolver_match.url_name == 'admin_bookings' %}active{% endif %}">
+           class="{% if request.resolver_match.url_name == 'admin_statistics' %}active{% endif %}">
           Statistics
         </a>
-      </li>
+      </li> 
       <li>
         <a href="{% url 'account' %}"
            class="{% if request.resolver_match.url_name == 'account' %}active{% endif %}">

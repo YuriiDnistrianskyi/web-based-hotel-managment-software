@@ -29,6 +29,14 @@ class BookingService(BaseService[Booking]):
         self._booking_to_service_rep = booking_to_service_rep
         self._hotel_room_rep = hotel_room_rep
 
+    def get(self, **filters):
+        services = filters.pop('cf_services', [])
+        bookings = super().get(**filters)
+        if services:
+            for service_id in services:
+                bookings = bookings.filter(services__id=service_id)
+        return bookings
+
     def get_related(self, **filters):
         bookings = super().get(**filters)
         return bookings.select_related("hotel_room", "hotel_room__type", "status") #?

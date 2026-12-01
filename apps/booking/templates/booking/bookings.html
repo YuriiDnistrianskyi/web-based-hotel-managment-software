@@ -1,0 +1,170 @@
+{% extends "admin.html" %}
+{% load static %}
+
+{% block title %}Bookings | Hotel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'booking/css/bookings.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-bookings-page">
+  <header class="admin-bookings-header">
+    <div>
+      <h2>Bookings</h2>
+      <p>Review guest stays and booking status.</p>
+    </div>
+    <span class="admin-bookings-total">{{ page_obj.paginator.count }} booking{{ page_obj.paginator.count|pluralize
+      }}</span>
+  </header>
+
+  <section class="booking-email-search-panel" aria-label="Search bookings by client email">
+    <form class="booking-email-search" method="get" role="search">
+      <label for="booking-email">Search by client email</label>
+      <div class="booking-email-search-controls">
+        <input id="booking-email" type="search" name="email" value="{{ selected_email }}"
+          placeholder="Enter email address" autocomplete="email">
+        {% if selected_check_in %}<input type="hidden" name="check_in" value="{{ selected_check_in }}">{% endif %}
+        {% if selected_check_out %}<input type="hidden" name="check_out" value="{{ selected_check_out }}">{% endif %}
+        {% if selected_status %}<input type="hidden" name="status" value="{{ selected_status }}">{% endif %}
+        {% for service_id in selected_services %}<input type="hidden" name="services" value="{{ service_id }}">{% endfor %}
+        <button type="submit">Search</button>
+      </div>
+    </form>
+  </section>
+
+  <form class="booking-filters" method="get">
+    {% if selected_email %}<input type="hidden" name="email" value="{{ selected_email }}">{% endif %}
+    <section class="booking-filter-panel" aria-label="Filter by stay dates">
+      <div class="booking-filter-grid booking-filter-grid--dates">
+        <div class="booking-filter-group">
+          <label for="booking-check-in">Check-in date</label>
+          <input id="booking-check-in" type="date" name="check_in" value="{{ selected_check_in }}">
+        </div>
+        <div class="booking-filter-group">
+          <label for="booking-check-out">Check-out date</label>
+          <input id="booking-check-out" type="date" name="check_out" value="{{ selected_check_out }}">
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-filter-panel" aria-label="Filter by status and services">
+      <div class="booking-filter-grid booking-filter-grid--options">
+        <div class="booking-filter-group">
+          <label for="booking-status">Filter by status</label>
+          <select id="booking-status" name="status" onchange="this.form.submit()">
+            <option value="">All statuses</option>
+            {% for status in statuses %}
+            <option value="{{ status }}" {% if selected_status == status|stringformat:"s" %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <legend>Services</legend>
+        <div class="booking-service-options">
+          {% for service in services %}
+          <label class="booking-service-option" onchange="this.form.submit()">
+            <input type="checkbox" name="services" value="{{ service.id }}" {% if service.id|stringformat:"s" in selected_services %}checked{% endif %}>
+            <span>{{ service.title }}</span>
+          </label>
+          {% empty %}
+          <span class="booking-filter-note">No services available</span>
+          {% endfor %}
+        </div>
+        <div class="booking-filter-actions">
+          {% if selected_status or selected_services or selected_check_in or selected_check_out or selected_email %}
+          <a class="booking-filter-clear" href="{% url 'admin_bookings' %}">Clear filters</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <section class="admin-bookings-grid" aria-label="Bookings">
+    {% for booking in bookings %}
+    <article class="admin-booking-card">
+      <div class="admin-booking-photo">
+        {% if booking.hotel_room.image %}
+        <img src="{{ booking.hotel_room.image.url }}" alt="Room {{ booking.hotel_room.number }}">
+        {% else %}
+        <img src="{% static 'images/default.jpg' %}" alt="Room {{ booking.hotel_room.number }}">
+        {% endif %}
+        <span class="admin-booking-status admin-booking-status--{{ booking.status.title|slugify }}">{{ booking.status.title }}</span>
+      </div>
+      <div class="admin-booking-info">
+        <div class="admin-booking-room">
+          <span class="admin-booking-room-label">Room</span>
+          <h3>{{ booking.hotel_room.number }}</h3>
+        </div>
+        <div class="admin-booking-dates">
+          <div><span>Check-in</span><strong>{{ booking.check_in|date:"M j, Y" }}</strong></div>
+          <div><span>Check-out</span><strong>{{ booking.check_out|date:"M j, Y" }}</strong></div>
+        </div>
+        <div class="admin-booking-client">
+          <span class="client-label">Guest</span>
+          <strong>{{ booking.user.first_name }} {{ booking.user.last_name }}</strong>
+          <a href="mailto:{{ booking.user.email }}">{{ booking.user.email }}</a>
+        </div>
+        <ul class="admin-booking-services">
+          {% for service in booking.services.all %}
+          <li>{{ service.title }}</li>
+          {% empty %}
+          <li>No additional services</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% empty %}
+    <div class="admin-bookings-empty">
+      <span class="admin-bookings-empty-icon" aria-hidden="true">&#8981;</span>
+      <h3>No bookings found</h3>
+      <p>Try changing the dates, status, or selected services.</p>
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if is_paginated %}
+  <nav class="admin-bookings-pagination" aria-label="Booking pages">
+    {% if page_obj.has_previous %}
+    <a
+      href="?{% if selected_check_in %}check_in={{ selected_check_in|urlencode }}&amp;{% endif %}{% if selected_check_out %}check_out={{ selected_check_out|urlencode }}&amp;{% endif %}{% if selected_status %}status={{ selected_status|urlencode }}&amp;{% endif %}{% if selected_email %}email={{ selected_email|urlencode }}&amp;{% endif %}{% for service_id in selected_services %}services={{ service_id|urlencode }}&amp;{% endfor %}page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a
+      href="?{% if selected_check_in %}check_in={{ selected_check_in|urlencode }}&amp;{% endif %}{% if selected_check_out %}check_out={{ selected_check_out|urlencode }}&amp;{% endif %}{% if selected_status %}status={{ selected_status|urlencode }}&amp;{% endif %}{% if selected_email %}email={{ selected_email|urlencode }}&amp;{% endif %}{% for service_id in selected_services %}services={{ service_id|urlencode }}&amp;{% endfor %}page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+</div>
+<script>
+  const checkin = document.getElementById("booking-check-in");
+  const checkout = document.getElementById("booking-check-out");
+
+  if (checkin && checkout) {
+    updateCheckoutMin();
+    checkin.addEventListener("change", function() {
+      updateCheckoutMin();
+      checkin.form?.requestSubmit();
+    });
+    checkout.addEventListener("change", function() {
+      checkout.form?.requestSubmit();
+    });
+  }
+
+  function updateCheckoutMin() {
+    if (!checkin.value) {
+      checkout.removeAttribute("min");
+      return;
+    }
+
+    const next = new Date(checkin.value);
+    next.setDate(next.getDate() + 1);
+    checkout.min = next.toISOString().split("T")[0];
+
+    if (checkout.value && checkout.value < checkout.min) {
+      checkout.value = checkout.min;
+    }
+  }
+
+</script>
+{% endblock %}
