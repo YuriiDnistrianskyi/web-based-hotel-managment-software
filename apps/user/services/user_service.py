@@ -13,6 +13,9 @@ class UserService(BaseService[User]):
         if self._rep.get(email=email, is_active=True).exists():
             raise ValueError(f"User already exists with email: {email}")
 
+        if validation_data.get('phone') and self._rep.get(phone=validation_data['phone'], is_active=True).exists():
+            raise ValueError(f"User already exists with phone: {validation_data['phone']}")
+
         if 'password' in validation_data:
             validation_data['password_hash'] = HashedFacade.hash(validation_data.pop('password'))
         return super().create(**validation_data)
