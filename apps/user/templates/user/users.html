@@ -70,5 +70,17 @@
       </div>
     {% endfor %}
   </section>
+
+  {% if is_paginated %}
+    <nav class="users-pagination" aria-label="User pages">
+      {% if page_obj.has_previous %}
+        <a href="?{% if request.GET.email %}email={{ request.GET.email|urlencode }}&amp;{% endif %}{% if request.GET.sort %}sort={{ request.GET.sort|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?{% if request.GET.email %}email={{ request.GET.email|urlencode }}&amp;{% endif %}{% if request.GET.sort %}sort={{ request.GET.sort|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">Next</a>
+      {% endif %}
+    </nav>
+  {% endif %}
 </div>
 {% endblock %}

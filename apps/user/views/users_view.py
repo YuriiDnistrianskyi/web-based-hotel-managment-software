@@ -9,7 +9,7 @@ from apps.user.services import user_service
 class UsersView(AdminRequiredMixin, ListView):
     template_name = 'user/users.html'
     context_object_name = 'users'
-    paginate_by = 10
+    paginate_by = 12
 
     def get_queryset(self):
         data = {

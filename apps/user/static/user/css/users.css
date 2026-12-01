@@ -57,6 +57,11 @@
 .users-empty > span { display: block; margin-bottom: 8px; color: #5fbf87; font-size: 2.1rem; }
 .users-empty h3 { margin: 0; color: #fff; font-size: 1.12rem; }
 .users-empty p { margin: 7px 0 0; color: #9aa5a0; font-size: .9rem; }
+.users-pagination { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 28px; padding: 16px 0; }
+.users-pagination a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 10px; background: #1f5238; color: #fff; font-size: .95rem; font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
+.users-pagination a:hover { transform: translateY(-2px); background: #3f8f63; }
+.users-pagination a:focus-visible { outline: 2px solid #5fbf87; outline-offset: 3px; }
+.users-pagination span { color: #9aa5a0; font-size: .95rem; font-weight: 600; }
 
 @media (max-width: 1050px) { .user-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
@@ -66,4 +71,6 @@
   .search-control { width: 100%; }
   .search-control input { width: 100%; min-width: 0; }
   .user-grid { grid-template-columns: 1fr; }
+  .users-pagination { gap: 10px; flex-wrap: wrap; }
+  .users-pagination a { padding: 9px 14px; font-size: .85rem; }
 }
