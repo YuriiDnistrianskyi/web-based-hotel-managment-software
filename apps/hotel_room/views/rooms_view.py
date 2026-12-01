@@ -11,7 +11,7 @@ from apps.user.mixins import AdminRequiredMixin
 
 class RoomsView(AdminRequiredMixin, ListView):
     model = HotelRoom
-    template_name = 'dashboard/rooms.html'
+    template_name = 'hotel_room/rooms.html'
     context_object_name = 'rooms'
     paginate_by =  12
 
