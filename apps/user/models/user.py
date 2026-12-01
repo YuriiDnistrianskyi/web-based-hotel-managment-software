@@ -26,7 +26,7 @@ class User(models.Model):
         on_delete=models.PROTECT,
         related_name="users"
     )
-    bonuses = models.IntegerField(default=0)
+    bonuses = models.PositiveIntegerField(null=True)
 
     last_login = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
@@ -44,6 +44,8 @@ class User(models.Model):
         role_name = validation_data.pop('role')
 
         validation_data['role_id'] = UserRoleType.objects.get(title=role_name).id
+        if role_name == 'User':
+            validation_data['bonuses'] = 0
 
         return User.objects.create(
             **validation_data
