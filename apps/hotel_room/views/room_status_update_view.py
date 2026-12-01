@@ -20,4 +20,4 @@ class RoomStatusUpdateView(AdminRequiredMixin, View):
             return Http404
         
         func(room_id)
-        return redirect('admin_rooms')
+        return redirect(request.META.get('HTTP_REFERER', 'admin_rooms'))

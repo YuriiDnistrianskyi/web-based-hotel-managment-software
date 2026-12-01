@@ -97,7 +97,7 @@
     </section>
 
     <footer class="room-form-actions edit-form-actions">
-      <a class="room-cancel-button" href="{% url 'admin_rooms' %}">Cancel</a>
+      <a class="room-cancel-button" href="{{ request.META.HTTP_REFERER|default:'admin_rooms' }}">Cancel</a>
       <button class="room-create-button" type="submit">Save changes</button>
     </footer>
   </form>
