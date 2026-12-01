@@ -251,51 +251,52 @@
 }
 
 .account-page--admin {
-    --card-bg: #191d1b;
-    --card-border: #29302d;
-    --text-muted: #9aa5a0;
-    --divider: #29302d;
-    --accent: #1f5238;
-    --bonus-bg: #191d1b;
-    --bonus-border: #29302d;
-    --bonus-text: #fff;
-    --danger: #ffaaaa;
+    --card-bg: #fff;
+    --card-border: #e5e5e5;
+    --text-muted: #666;
+    --divider: #f0f0f0;
+    --accent: #2f4858;
+    --bonus-bg: #fff8e6;
+    --bonus-border: #f2d98b;
+    --bonus-text: #a06a00;
+    --danger: #b42318;
     --danger-hover: #912018;
-    --danger-bg: #241b1b;
-    --danger-border: #713c3c;
+    --danger-bg: #fff5f5;
+    --danger-border: #f1b5b5;
 }
 
 .account-page--admin .page-header,
 .account-page--admin .account {
-    --card-bg: #191d1b;
-    --card-border: #29302d;
+    --card-bg: #fff;
+    --card-border: #e5e5e5;
     --card-radius: 12px;
     --card-padding: 24px;
-    --text-muted: #9aa5a0;
-    --divider: #29302d;
-    --accent: #1f5238;
-    --accent-hover: #3f8f63;
-    --bonus-bg: #191d1b;
-    --bonus-border: #29302d;
-    --bonus-text: #fff;
-    --danger: #ffaaaa;
+    --text-muted: #666;
+    --divider: #f0f0f0;
+    --accent: #2f4858;
+    --accent-hover: #1f3340;
+    --bonus-bg: #fff8e6;
+    --bonus-border: #f2d98b;
+    --bonus-text: #a06a00;
+    --danger: #b42318;
     --danger-hover: #912018;
-    --danger-bg: #241b1b;
-    --danger-border: #713c3c;
+    --danger-bg: #fff5f5;
+    --danger-border: #f1b5b5;
     max-width: 720px;
 }
 .account-page--admin .page-header h2 { color: #fff; }
-.account-page--admin .page-header p,
+.account-page--admin .page-header p { color: #9aa5a0; }
 .account-page--admin .profile-info p,
 .account-page--admin .info-row dt,
 .account-page--admin .danger-card p { color: var(--text-muted); }
 .account-page--admin .account-card,
 .account-page--admin .stat-card { background: var(--card-bg); border-color: var(--card-border); }
+.account-page--admin .danger-card { background: var(--danger-bg); border-color: var(--danger-border); }
 .account-page--admin .account-card-header h3,
 .account-page--admin .profile-info h3,
 .account-page--admin .info-row dd,
-.account-page--admin .stat-value { color: #fff; }
-.account-page--admin .avatar { background: #1f5238; }
+.account-page--admin .stat-value { color: #263b30; }
+.account-page--admin .avatar { background: #2f4858; }
 .account-page--admin .account-role { margin-left: auto; padding: 7px 11px; border: 1px solid #355c43; border-radius: 999px; background: #203629; color: #c9f0d5; font-size: .78rem; font-weight: 700; white-space: nowrap; }
 .account-page--admin .account-actions { align-items: center; }
 .account-page--admin .account-actions form,
@@ -304,7 +305,7 @@
 .account-page--admin .btn-primary:hover { transform: translateY(-2px); background: #3f8f63; }
 .account-page--admin .btn-logout { background: #b42318; color: #fff; }
 .account-page--admin .btn-logout:hover { transform: translateY(-2px); background: #912018; }
-.account-page--admin .danger-card h3 { color: #ffaaaa; }
+.account-page--admin .danger-card h3 { color: #b42318; }
 .account-page--admin .btn-danger { background: #b42318; color: #fff; }
 .account-page--admin .btn-danger:hover { background: #912018; }
 

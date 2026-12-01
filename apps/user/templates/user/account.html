@@ -52,7 +52,7 @@
 
     <div class="account-actions">
       {% if is_admin %}
-        <button class="btn-primary" type="button">Edit profile</button>
+        <a class="btn-primary" href="{% url 'user_edit' %}">Edit profile</a>
       {% else %}
         <a href="{% url 'history' %}" class="btn-secondary">Booking history</a>
         <a href="{% url 'user_edit' %}" class="btn-primary">Edit profile</a>
