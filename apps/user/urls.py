@@ -1,5 +1,6 @@
 from django.urls import path
 
+from apps.user.views.admin_user_delete_view import admin_user_delete_view
 from apps.user.views.password_update_view import PasswordUpdateView
 from apps.user.views.user_account_view import user_account_view
 from apps.user.views.user_delete_view import user_delete_view
@@ -14,6 +15,7 @@ urlpatterns = [
     path('login/', UserLoginView.as_view(), name='login'),
     path('logout/', user_logout_view, name='logout'),
     path('dashboard/users/', UsersView.as_view(), name='admin_users'),
+    path('dashboard/users/<int:user_id>/delete/', admin_user_delete_view, name='admin_user_delete'),
     path('users/me/', user_account_view, name='account'),
     path('users/edit/', UserUpdateView.as_view(), name='user_edit'),
     path('users/edit/password/', PasswordUpdateView.as_view(), name='password_edit'),
