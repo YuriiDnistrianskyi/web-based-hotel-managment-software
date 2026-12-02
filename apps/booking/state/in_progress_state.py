@@ -6,7 +6,12 @@ from .base_state import BaseState
 
 
 class InProgressState(BaseState):
-    def cancel(booking: Booking):
-        booking.status = booking_status_rep.get_ty_title(
-            title= ConstBookingStatus.CANCELLED
+    def complete(self, booking):
+        booking.status = booking_status_rep.get_by_title(
+            title=ConstBookingStatus.COMPLETED
+        )
+    
+    def cancel(self, booking: Booking):
+        booking.status = booking_status_rep.get_by_title(
+            title=ConstBookingStatus.CANCELLED
         )

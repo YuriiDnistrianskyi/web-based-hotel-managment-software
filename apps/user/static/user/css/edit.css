@@ -197,6 +197,18 @@
     color: var(--muted);
 }
 
+.edit-page--admin {
+    --muted: #6b7a71;
+    --green-700: #1f5238;
+    --green-500: #3f8f63;
+}
+
+.edit-page--admin .page-header h2 { color: #fff; }
+.edit-page--admin .page-header p { color: #9aa5a0; }
+.edit-page--admin .edit-card-header h3 { color: #263b30; }
+.edit-page--admin .edit-card,
+.edit-page--admin .password-card { background: #fff; }
+
 @media (max-width: 800px) {
     .edit-profile {
         padding: 24px 20px 36px;

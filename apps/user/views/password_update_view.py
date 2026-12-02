@@ -5,6 +5,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import FormView
 
+from apps.user.constants import ConstUserRole
 from apps.user.exceptions import InvalidPasswordException
 from apps.user.forms.password_update_from import PasswordUpdateForm
 from apps.user.services import auth_service
@@ -37,3 +38,12 @@ class PasswordUpdateView(LoginRequiredMixin, FormView):
             logger.exception("Unexpected error during user registration")
             form.add_error(None, "An unexpected error occurred. Please try again later.")
             return self.form_invalid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        is_admin = self.request.user.get_role() == ConstUserRole.ADMIN
+        context.update({
+            'is_admin': is_admin,
+            'layout_template': 'admin.html' if is_admin else 'base.html'
+        })
+        return context

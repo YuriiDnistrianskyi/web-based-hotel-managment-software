@@ -4,6 +4,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import UpdateView
 
+from apps.user.constants import ConstUserRole
 from apps.user.forms.user_update_form import UserUpdateForm
 from apps.user.models.user import User
 from apps.user.services import user_service
@@ -16,6 +17,15 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_object(self):
         return self.request.user
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        is_admin = self.request.user.get_role() == ConstUserRole.ADMIN
+        context.update({
+            'is_admin': is_admin,
+            'layout_template': 'admin.html' if is_admin else 'base.html',
+        })
+        return context
 
     def form_valid(self, form):
         try:

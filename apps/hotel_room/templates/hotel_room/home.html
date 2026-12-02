@@ -1,21 +1,27 @@
-{% extends "base.html" %}
+{% extends layout_template %}
 {% load static %}
 
-{% block title %}Hotel — Головна{% endblock %}
+{% block title %}Hotel — Home{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'hotel_room/css/home.css' %}">
 {% endblock %}
 
 {% block content %}
+<div class="home-page{% if is_admin %} home-page--admin{% endif %}">
 
 <section class="hero" style="--hero-image: url('{% static 'room/img/hotel.jpg' %}');">
   <div class="hero-text">
-    <h2>The best hotel in the right place</h2>
-    <p>
-      We are always happy to welcome you and provide comfortable accommodation
-      for your leisure, business, or other travels.
-    </p>
+    {% if is_admin %}
+      <h2>Home</h2>
+      <p>Create a new booking for clients by choosing a room and stay dates.</p>
+    {% else %}
+      <h2>The best hotel in the right place</h2>
+      <p>
+        We are always happy to welcome you and provide comfortable accommodation
+        for your leisure, business, or other travels.
+      </p>
+    {% endif %}
   </div>
 </section>
 
@@ -95,6 +101,7 @@
   </div>
   {% endif %}
 </section>
+</div>
 
 {% endblock %}
 

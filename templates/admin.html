@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Hotel Admin{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Hotel</h1>
+      <p>Admin panel</p>
+    </div>
+
+    <ul class="nav">
+      <li>
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'dashboard' %}"
+           class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'admin_statistic' %}"
+           class="{% if request.resolver_match.url_name == 'admin_statistic' %}active{% endif %}">
+          Statistics
+        </a>
+      </li> 
+      <li>
+        <a href="{% url 'admin_rooms' %}"
+           class="{% if request.resolver_match.url_name == 'admin_rooms' %}active{% endif %}">
+          Rooms
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'admin_bookings' %}"
+           class="{% if request.resolver_match.url_name == 'admin_bookings' %}active{% endif %}">
+          Bookings
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'admin_users' %}"
+           class="{% if request.resolver_match.url_name == 'admin_users' %}active{% endif %}">
+          Clients
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'account' %}"
+           class="{% if request.resolver_match.url_name == 'account' %}active{% endif %}">
+          Account
+        </a>
+      </li>
+    </ul>
+
+    <div class="user">
+      <div class="name">{{ user.first_name }} {{ user.last_name }}</div>
+      <div class="email">{{ user.email }}</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

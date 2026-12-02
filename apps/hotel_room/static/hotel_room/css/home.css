@@ -1,3 +1,36 @@
+.home-page--admin { min-height: 100vh; background: #121413; }
+.home-page--admin .hero {
+  min-height: 0;
+  align-items: flex-start;
+  padding: 38px 48px 24px;
+  color: #fff;
+  background: transparent;
+}
+.home-page--admin .hero h2 { margin: 0; color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; }
+.home-page--admin .hero p { margin-top: 8px; color: #9aa5a0; font-size: 1rem; }
+.home-page--admin .booking {
+  margin: 20px 48px 0;
+  border: 1px solid #29302d;
+  background: #191d1b;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+.home-page--admin .field label { color: #dce4df; }
+.home-page--admin .field input,
+.home-page--admin .field select {
+  border-color: #3b4540;
+  background: #222725;
+  color: #fff;
+  color-scheme: dark;
+}
+.home-page--admin .field input:focus,
+.home-page--admin .field select:focus { outline-color: #5fbf87; }
+.home-page--admin .booking .btn { background: #1f5238; }
+.home-page--admin .booking .btn:hover { background: #3f8f63; }
+.home-page--admin .rooms h3 { color: #fff; }
+.home-page--admin .room-meta,
+.home-page--admin .price span { color: #66736b; }
+.home-page--admin .room-type { color: #1d2a22; }
+
 .hero {
   min-height: 420px;
   display: flex;
@@ -74,11 +107,22 @@
 .room-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
 .price { font-size: 1.3rem; font-weight: 700; color: var(--green-700); }
 .price span { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
-.room .btn { padding: 10px 18px; font-size: 0.9rem; text-decoration: none;}
+.room .btn {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.room .btn:hover,
+.room .btn:focus,
+.room .btn:visited {
+  text-decoration: none;
+}
 
 @media (max-width: 800px) {
   .hero, .rooms { padding: 28px 20px; }
   .booking { margin: -30px 20px 0; }
+  .home-page--admin .hero { padding: 26px 20px 24px; }
+  .home-page--admin .booking { margin: 16px 20px 0; }
 }
 
 .pagination {

@@ -1,0 +1,1 @@
+from .statistic_filters_form import StatisticFiltersForm

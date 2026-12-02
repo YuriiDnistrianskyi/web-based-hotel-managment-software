@@ -7,9 +7,9 @@ def create_initial_data(apps, schema_editor):
     Service = apps.get_model("booking", "Service")
 
     Service.objects.bulk_create([
-        Service(title="Meals", description="A selection of meals and dishes for a comfortable stay.", price=500),
-        Service(title="Transfer", description="Convenient transportation to and from the hotel.", price=1000),
-        Service(title="SPA", description="Relaxation and wellness treatments to help you unwind.", price=2000),
+        Service(title="Meals", description="A selection of meals and dishes for a comfortable stay.", price=500, bonus=2),
+        Service(title="Transfer", description="Convenient transportation to and from the hotel.", price=1000, bonus=2),
+        Service(title="SPA", description="Relaxation and wellness treatments to help you unwind.", price=2000, bonus=4),
     ])
 
 def reverse_initial_data(apps, schema_editor):

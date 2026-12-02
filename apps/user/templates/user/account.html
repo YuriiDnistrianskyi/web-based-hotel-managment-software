@@ -1,107 +1,84 @@
-{% extends 'base.html' %}
+{% extends layout_template %}
 {% load static %}
 
-{% block title %}Hotel — My Account{% endblock %}
+{% block title %}{% if is_admin %}Admin account{% else %}Hotel — My Account{% endif %}{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'user/css/account.css' %}">
+  <link rel="stylesheet" href="{% static 'user/css/account.css' %}">
 {% endblock %}
 
 {% block content %}
-
-<section class="page-header">
+<div class="account-page{% if is_admin %} account-page--admin{% endif %}">
+  <header class="page-header">
     <h2>My account</h2>
-    <p>Your personal information and loyalty status.</p>
-</section>
+    {% if is_admin %}
+      <p>Your administrator profile and personal information.</p>
+    {% else %}
+      <p>Your personal information and loyalty status.</p>
+    {% endif %}
+  </header>
 
-<section class="account">
-
+  <section class="account">
     <div class="account-card account-profile">
-
-        <div class="avatar">
-            {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
-        </div>
-
-        <div class="profile-info">
-            <h3>{{ user.first_name }} {{ user.last_name }}</h3>
-            <p>{{ user.email }}</p>
-        </div>
-
+      <div class="avatar">{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}</div>
+      <div class="profile-info">
+        <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+        <p>{{ user.email }}</p>
+      </div>
+      {% if is_admin %}<span class="account-role">Administrator</span>{% endif %}
     </div>
 
     <div class="account-card">
-
-        <div class="account-card-header">
-            <h3>Personal information</h3>
-        </div>
-
-        <dl class="info-list">
-            <div class="info-row">
-                <dt>First name</dt>
-                <dd>{{ user.first_name }}</dd>
-            </div>
-
-            <div class="info-row">
-                <dt>Last name</dt>
-                <dd>{{ user.last_name }}</dd>
-            </div>
-
-            <div class="info-row">
-                <dt>Email</dt>
-                <dd>{{ user.email }}</dd>
-            </div>
-        </dl>
-
+      <div class="account-card-header"><h3>Personal information</h3></div>
+      <dl class="info-list">
+        <div class="info-row"><dt>First name</dt><dd>{{ user.first_name }}</dd></div>
+        <div class="info-row"><dt>Last name</dt><dd>{{ user.last_name }}</dd></div>
+        <div class="info-row"><dt>Email</dt><dd>{{ user.email }}</dd></div>
+      </dl>
     </div>
 
-    <div class="stats-grid">
-
+    {% if not is_admin %}
+      <div class="stats-grid">
         <div class="stat-card">
-            <span class="stat-label">Successful bookings</span>
-            <strong class="stat-value">{{ successful_bookings }}</strong>
+          <span class="stat-label">Successful bookings</span>
+          <strong class="stat-value">{{ successful_bookings }}</strong>
         </div>
-
         <div class="stat-card stat-card-bonus">
-            <span class="stat-label">Bonuses</span>
-            <strong class="stat-value">{{ user.bonuses }}</strong>
+          <span class="stat-label">Bonuses</span>
+          <strong class="stat-value">{{ user.bonuses }}</strong>
         </div>
-
-    </div>
+      </div>
+    {% endif %}
 
     <div class="account-actions">
+      {% if is_admin %}
+        <a class="btn-primary" href="{% url 'user_edit' %}">Edit profile</a>
+      {% else %}
         <a href="{% url 'history' %}" class="btn-secondary">Booking history</a>
         <a href="{% url 'user_edit' %}" class="btn-primary">Edit profile</a>
-        <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn-logout">
-                Logout
-            </button>
-        </form>
+      {% endif %}
+      <form method="post" action="{% url 'logout' %}"
+            onsubmit="return confirm('Are you sure you want to log out?')">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout">Logout</button>
+      </form>
     </div>
 
     <div class="account-card danger-card">
-
-        <div>
-            <h3>Delete account</h3>
-            <p>
-                This will permanently remove your account and bonuses.
-                This action cannot be undone.
-            </p>
-        </div>
-
-        <form method="POST" action="{% url 'user_delete' %}"
+      <div>
+        <h3>Delete account</h3>
+        {% if is_admin %}
+          <p>This will deactivate your administrator account. This action cannot be undone.</p>
+        {% else %}
+          <p>This will permanently remove your account and bonuses. This action cannot be undone.</p>
+        {% endif %}
+      </div>
+      <form method="post" action="{% url 'user_delete' %}"
             onsubmit="return confirm('Are you sure you want to delete your account? This cannot be undone.')">
-
-            {% csrf_token %}
-
-            <button type="submit" class="btn-danger">
-                Delete account
-            </button>
-
-        </form>
-
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">Delete account</button>
+      </form>
     </div>
-
-</section>
-
+  </section>
+</div>
 {% endblock %}

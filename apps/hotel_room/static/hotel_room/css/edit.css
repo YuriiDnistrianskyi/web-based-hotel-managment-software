@@ -1,0 +1,230 @@
+.room-edit-page {
+  max-width: 1120px;
+}
+
+.edit-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  color: #77837c;
+  font-size: .86rem;
+}
+
+.edit-breadcrumbs a {
+  color: #aebbb3;
+  text-decoration: none;
+}
+
+.edit-breadcrumbs a:hover { color: #5fbf87; }
+.edit-breadcrumbs span:last-child { color: #dce4df; }
+
+.room-edit-page .rooms-header {
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.edit-current-status {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border: 1px solid #303936;
+  border-radius: 12px;
+  background: #191d1b;
+}
+
+.edit-status-label {
+  color: #9aa5a0;
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.edit-current-status .room-status {
+  position: static;
+  box-shadow: none;
+}
+
+.room-edit-form {
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.edit-section {
+  padding: 26px 30px;
+  border-bottom: 1px solid #2b332f;
+}
+
+.edit-section-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.edit-section-heading h3 {
+  color: #f3f6f4;
+  font-size: 1.05rem;
+}
+
+.edit-section-heading p,
+.edit-help-text {
+  margin-top: 4px;
+  color: #9aa5a0;
+  font-size: .84rem;
+}
+
+.edit-photo-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+
+.edit-photo-current {
+  overflow: hidden;
+  border: 1px solid #35403a;
+  border-radius: 12px;
+  background: #222725;
+}
+
+.edit-photo-current img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.edit-photo-current span {
+  display: block;
+  padding: 9px 12px;
+  color: #c6d0ca;
+  font-size: .8rem;
+}
+
+.edit-photo-field {
+  align-self: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #303a34;
+  border-radius: 13px;
+  background: #151a17;
+}
+
+.edit-photo-current-file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #303a34;
+  border-radius: 9px;
+  background: #1c231f;
+}
+
+.edit-photo-meta-label {
+  color: #dce4df;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.edit-photo-current-file a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #8bd6a7;
+  font-size: .86rem;
+  text-decoration: none;
+}
+
+.edit-photo-current-file a:hover { color: #b4efc8; text-decoration: underline; }
+
+.edit-photo-clear {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: #dce4df;
+  font-size: .88rem;
+}
+
+.edit-photo-field .edit-photo-clear input[type="checkbox"] {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #5fbf87;
+  cursor: pointer;
+}
+
+.edit-photo-clear label { cursor: pointer; }
+
+.edit-photo-field > .edit-photo-meta-label { margin-top: 2px; }
+
+.edit-photo-field input[type="file"] {
+  width: 100%;
+  min-height: 58px;
+  padding: 9px;
+  border: 1px dashed #52645a;
+  border-radius: 10px;
+  background: #1d2520;
+  color: #cbd5ce;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+.edit-photo-field input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 10px 15px;
+  border: 1px solid #46634f;
+  border-radius: 8px;
+  background: #294333;
+  color: #e7f5eb;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.edit-photo-field input[type="file"]::file-selector-button:hover {
+  border-color: #5fbf87;
+  background: #345740;
+}
+
+.edit-photo-field .edit-help-text { margin-top: 0; }
+
+.edit-form-actions {
+  justify-content: flex-end;
+  padding: 20px 30px;
+}
+
+.edit-form-actions .room-create-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #377b55;
+  border-radius: 10px;
+  color: #fff;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.room-edit-page :focus-visible {
+  outline: 2px solid #5fbf87;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .room-edit-page .rooms-header { align-items: flex-start; }
+  .edit-current-status { align-self: flex-start; }
+  .edit-section { padding: 22px 18px; }
+  .edit-photo-layout { grid-template-columns: 1fr; gap: 18px; }
+  .edit-photo-current { width: 100%; max-width: 380px; }
+  .edit-photo-current img { height: 200px; }
+  .edit-photo-field { padding: 15px; }
+  .edit-form-actions { padding: 18px; }
+}

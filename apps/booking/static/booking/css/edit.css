@@ -1,4 +1,6 @@
 .page-header { padding: 40px 48px 8px; }
+.page-header--admin h2 { color: #fff; }
+.page-header--admin p { color: #9aa5a0; }
 
 .edit-booking {
     padding: 24px 48px 48px;
@@ -12,6 +14,7 @@
 
 .edit-card {
     background: #fff;
+    color: #1d2a22;
     border-radius: 16px;
     padding: 26px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
@@ -78,6 +81,9 @@
     font-size: 1.05rem;
     margin-bottom: 16px;
 }
+
+.edit-card .price-row { color: #66736b; }
+.edit-card .price-row span { color: #66736b; }
 
 .section-description {
     color: var(--muted);
@@ -296,6 +302,17 @@
 .form-errors ul {
     padding-left: 18px;
 }
+
+.edit-booking--admin .edit-card,
+.edit-booking--admin .cancel-card { color: #1d2a22; }
+
+.edit-booking--admin .edit-card-header p,
+.edit-booking--admin .room-preview-info p,
+.edit-booking--admin .field label,
+.edit-booking--admin .section-description,
+.edit-booking--admin .service-content small,
+.edit-booking--admin .price-row,
+.edit-booking--admin .cancel-card p { color: #66736b; }
 
 @media (max-width: 900px) {
     .services-grid {

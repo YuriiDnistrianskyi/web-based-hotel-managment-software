@@ -1,0 +1,105 @@
+{% extends "admin.html" %}
+{% load static %}
+
+{% block title %}Edit room {{ form.instance.number }} | Hotel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'hotel_room/css/rooms.css' %}">
+<link rel="stylesheet" href="{% static 'hotel_room/css/edit.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="rooms-page room-edit-page">
+  <header class="rooms-header">
+    <div>
+      <h2 class="rooms-title">Edit room {{ form.instance.number }}</h2>
+      <p class="rooms-subtitle">Update room details, availability and photos.</p>
+    </div>
+    <div class="edit-current-status">
+      <span class="edit-status-label">Current status</span>
+      <span class="room-status room-status--{{ form.instance.status.title|slugify }}">{{ form.instance.status.title }}</span>
+    </div>
+  </header>
+
+  <form class="room-create-form room-edit-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+
+    <section class="edit-section" aria-labelledby="room-photo-heading">
+      <div class="edit-section-heading">
+        <div>
+          <h3 id="room-photo-heading">Room photo</h3>
+          <p>Choose a new image to replace the current one.</p>
+        </div>
+      </div>
+      <div class="edit-photo-layout">
+        <div class="edit-photo-current">
+          {% if form.instance.image %}
+            <a href="{{ form.instance.image.url }}">
+              <img src="{{ form.instance.image.url }}" alt="Current photo of room {{ form.instance.number }}">
+            </a>
+          {% else %}
+            <a href="{% static 'images/default.jpg' %}"> 
+              <img src="{% static 'images/default.jpg' %}" alt="Default photo for room {{ form.instance.number }}">
+            </a>
+          {% endif %}
+          <span>Current photo</span>
+        </div>
+        <div class="form-field edit-photo-field">
+          <span class="field-label">Image</span>
+          {% if form.instance.image %}
+            <div class="edit-photo-current-file">
+              <span class="edit-photo-meta-label">Currently:</span>
+              <a href="{{ form.instance.image.url }}" target="_blank" rel="noopener">{{ form.instance.image.name }}</a>
+            </div>
+            <div class="edit-photo-clear">
+              <input type="checkbox" name="{{ form.image.html_name }}-clear" id="{{ form.image.id_for_label }}-clear_id">
+              <label for="{{ form.image.id_for_label }}-clear_id">Clear current photo</label>
+            </div>
+          {% endif %}
+          <label class="edit-photo-meta-label" for="{{ form.image.id_for_label }}">Change:</label>
+          <input type="file" name="{{ form.image.html_name }}" id="{{ form.image.id_for_label }}" accept="image/*">
+          <span class="edit-help-text">Leave empty to keep the current photo.</span>
+          {% for error in form.image.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="edit-section" aria-labelledby="room-details-heading">
+      <div class="edit-section-heading">
+        <div>
+          <h3 id="room-details-heading">Room details</h3>
+          <p>Keep the room information up to date.</p>
+        </div>
+      </div>
+      <div class="room-form-grid">
+        <div class="form-field">
+          {{ form.number.label_tag }}{{ form.number }}
+          {% for error in form.number.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.capacity.label_tag }}{{ form.capacity }}
+          {% for error in form.capacity.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.price.label_tag }}{{ form.price }}
+          {% for error in form.price.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="form-field">
+          {{ form.type.label_tag }}{{ form.type }}
+          {% for error in form.type.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+        <div class="form-field form-field--wide">
+          {{ form.discription.label_tag }}{{ form.discription }}
+          {% for error in form.discription.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <footer class="room-form-actions edit-form-actions">
+      <a class="room-cancel-button" href="{{ request.META.HTTP_REFERER|default:'admin_rooms' }}">Cancel</a>
+      <button class="room-create-button" type="submit">Save changes</button>
+    </footer>
+  </form>
+</div>
+{% endblock %}

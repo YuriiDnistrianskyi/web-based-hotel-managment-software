@@ -43,22 +43,22 @@ class BookingCreateForm(forms.ModelForm):
             })
         }
 
-        def clean(self):
-            cleaned_data = super().clean()
+    def clean(self):
+        cleaned_data = super().clean()
 
-            check_in = cleaned_data.get('check_in')
-            check_out = cleaned_data.get('check_out')
+        check_in = cleaned_data.get('check_in')
+        check_out = cleaned_data.get('check_out')
 
-            if check_in and check_out and check_in >= check_out:
-                raise forms.ValidationError(
-                    "Check-out date must be after check-in date."
-                )
+        if check_in and check_out and check_in >= check_out:
+            raise forms.ValidationError(
+                "Check-out date must be after check-in date."
+            )
 
-            guests = cleaned_data.get('number_of_guests', 1)
+        guests = cleaned_data.get('number_of_guests', 1)
 
-            if guests < 1 or guests > self.__capacity:
-                raise forms.ValidationError(
-                    "Number of guests must be between 1 and capacity"  
-                )
+        if guests < 1 or guests > self.__capacity:
+            raise forms.ValidationError(
+                "Number of guests must be between 1 and capacity"  
+            )
 
-            return cleaned_data
+        return cleaned_data
