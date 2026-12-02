@@ -19,6 +19,12 @@
 
     <ul class="nav">
       <li>
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+          Home
+        </a>
+      </li>
+      <li>
         <a href="{% url 'dashboard' %}"
            class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
           Dashboard
