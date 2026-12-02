@@ -111,21 +111,27 @@
           {% endfor %}
         </ul>
         {% if booking.status.title == 'Confirmed' %}
-        <form method="POST" action="{% url 'booking_cancel' booking.id %}"
-            onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+        <div class="admin-booking-actions">
+          <form method="POST" action="{% url 'booking_cancel' booking.id %}"
+              onsubmit="return confirm('Are you sure you want to cancel this booking?')">
             {% csrf_token %}
             <button type="submit" class="admin-booking-action admin-booking-action--cancel">
-                Cancel
+              Cancel
             </button>
-        </form>
+          </form>
+          <a href="{% url 'booking_edit' booking.id %}" class="admin-booking-action admin-booking-action--edit">Edit</a>
+        </div>
         {% elif booking.status.title == 'InProgress' %}
-        <form method="POST" action="{% url 'booking_complete' booking.id %}"
-            onsubmit="return confirm('Are you sure you want to complete this booking?')">
+        <div class="admin-booking-actions">
+          <form method="POST" action="{% url 'booking_complete' booking.id %}"
+              onsubmit="return confirm('Are you sure you want to complete this booking?')">
             {% csrf_token %}
             <button type="submit" class="admin-booking-action admin-booking-action--complete">
-                Complete
+              Complete
             </button>
-        </form>
+          </form>
+          <a href="{% url 'booking_edit' booking.id %}" class="admin-booking-action admin-booking-action--edit">Edit</a>
+        </div>
         {% endif %}
       </div>
     </article>

@@ -89,6 +89,13 @@
 .admin-booking-action--cancel:hover { border-color: #c65353; background: #a33e3e; }
 .admin-booking-action--complete { border-color: #377b55; background: #1f5238; }
 .admin-booking-action--complete:hover { border-color: #4b9e6d; background: #2b7049; }
+.admin-booking-actions { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.admin-booking-actions form { margin: 0; }
+.admin-booking-actions .admin-booking-action { margin-top: 0; }
+.admin-booking-action--edit { border-color: #377b55; background: #1f5238; color: #fff; text-decoration: none; }
+.admin-booking-action--edit:hover,
+.admin-booking-action--edit:focus { border-color: #4b9e6d; background: #2b7049; color: #fff; text-decoration: none; }
+.admin-booking-action--edit:visited { color: #fff; text-decoration: none; }
 
 .admin-bookings-empty { grid-column: 1 / -1; padding: 56px 20px; border: 1px dashed #3a4540; border-radius: 16px; color: var(--booking-muted); text-align: center; }
 .admin-bookings-empty-icon { display: block; margin-bottom: 8px; color: var(--booking-green); font-size: 2.1rem; }

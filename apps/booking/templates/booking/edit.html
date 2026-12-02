@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends layout_template|default:'base.html' %}
 {% load static %}
 
 {% block title %}Hotel — Edit Booking{% endblock %}
@@ -9,12 +9,12 @@
 
 {% block content %}
 
-<section class="page-header">
+<section class="page-header{% if is_admin %} page-header--admin{% endif %}">
     <h2>Edit booking</h2>
     <p>Manage your reservation and additional services.</p>
 </section>
 
-<section class="edit-booking">
+<section class="edit-booking{% if is_admin %} edit-booking--admin{% endif %}">
 
     <div class="edit-card">
 
@@ -138,7 +138,7 @@
         </div>
 
         <div class="form-actions">
-            <a href="{% url 'history' %}" class="btn-secondary">
+            <a href="{% if is_admin %}{% url 'admin_bookings' %}{% else %}{% url 'history' %}{% endif %}" class="btn-secondary">
                 Back
             </a>
 
