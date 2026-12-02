@@ -50,9 +50,9 @@
 .metric--bonus strong { color: var(--users-green); }
 .metric-unit { color: var(--users-muted); font-size: .7rem; }
 .user-delete-form { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eef1ee; }
-.user-delete-button { display: inline-flex; width: 100%; min-height: 42px; align-items: center; justify-content: center; padding: 12px 22px; border: 0; border-radius: 10px; background: #b42318; color: #fff; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
-.user-delete-button:hover { transform: translateY(-2px); background: #912018; }
-.user-delete-button:focus-visible { outline: 2px solid #b42318; outline-offset: 3px; }
+.user-delete-button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 0 15px; border: 1px solid #a33e3e; border-radius: 9px; background: #8d3030; color: #fff; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+.user-delete-button:hover { transform: translateY(-1px); border-color: #c65353; background: #a33e3e; }
+.user-delete-button:focus-visible { outline: 2px solid #1f5238; outline-offset: 3px; }
 .users-empty { grid-column: 1 / -1; padding: 56px 20px; border: 1px dashed #3a4540; border-radius: 16px; color: #9aa5a0; text-align: center; }
 .users-empty > span { display: block; margin-bottom: 8px; color: #5fbf87; font-size: 2.1rem; }
 .users-empty h3 { margin: 0; color: #fff; font-size: 1.12rem; }
