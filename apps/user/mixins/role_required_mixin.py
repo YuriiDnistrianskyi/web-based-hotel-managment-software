@@ -6,7 +6,7 @@ class RoleRequiredMixin(LoginRequiredMixin):
     allowed_roles = []
 
     def dispatch(self, request, *args, **kwargs):
-        if request.user.get_role() not in self.allowed_roles:
+        if request.user.is_authenticated and request.user.get_role() not in self.allowed_roles:
             raise PermissionDenied
 
         return super().dispatch(request, *args, **kwargs)
