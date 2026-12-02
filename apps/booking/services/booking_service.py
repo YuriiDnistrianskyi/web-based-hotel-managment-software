@@ -7,7 +7,7 @@ from apps.booking.booking_state_factory import BookingStateFactory
 from apps.booking.calculators.calculator_manager import CalculatorManager
 from apps.booking.constants import ConstBonuses
 from apps.booking.constants.const_booking_status import ConstBookingStatus
-from apps.booking.exceptions.booking_exists_exception import BookingExistsException
+from apps.booking.exceptions import BookingExistsException, InsufficientDataException
 from apps.booking.models.booking import Booking
 from apps.booking.repositories.booking_status_repository import BookingStatusRepository
 from apps.booking.repositories.booking_to_service_repository import (
@@ -52,21 +52,34 @@ class BookingService(BaseService[Booking]):
 
     @transaction.atomic
     def create(self, **validation_data):
+        user_id = validation_data.get('user_id')
+        customer_email = validation_data.get('customer_email')
+        customer_name = validation_data.get('customer_name')
         check_in = validation_data.get('check_in')
         check_out = validation_data.get('check_out')
         number_of_guests = validation_data.get('number_of_guests')
         hotel_room = validation_data.get('hotel_room')
 
+        # Check other bookings
         busy_booking = self._rep.get(
             status__title__in=[ConstBookingStatus.CONFIRMED, ConstBookingStatus.INPROGRESS],
             check_in__lt=check_out,
             check_out__gt=check_in,
-            hotel_room__id=hotel_room.id,
+            hotel_room__id=hotel_room.id
         )
 
         if busy_booking.exists():
             raise BookingExistsException("This room is already booked for there dates")
 
+        # Check user_id
+        if user_id:
+            user = self._user_rep.get_by_id(user_id)
+            validation_data['customer_email'] = user.email
+            validation_data['customer_name'] = f'{user.last_name} {user.first_name}'
+        elif not user_id and not customer_email and not customer_name:
+            raise InsufficientDataException('Insufficient data for booking')
+
+        # Service
         services = validation_data.pop('services', [])
         validation_data['status'] = self._booking_status_rep.get_by_title(ConstBookingStatus.CONFIRMED)
         validation_data['price'] = self.calculate(

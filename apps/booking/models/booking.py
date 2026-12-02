@@ -31,8 +31,13 @@ class Booking(models.Model):
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
-        related_name="bookings"
+        related_name="bookings",
+        null=True,
+        blank=True
     )
+    customer_email = models.EmailField(null=True)
+    customer_name = models.CharField(max_length=100, null=True)
+
     check_in = models.DateField()
     check_out = models.DateField()
     number_of_guests = models.IntegerField(validators=[MinValueValidator(1)])

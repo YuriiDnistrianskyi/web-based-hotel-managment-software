@@ -50,6 +50,31 @@
 
     </div>
 
+    {% if is_guest %}
+    <section class="create-card guest-contact-card">
+        <div class="create-card-header">
+            <div>
+                <h3>Your details</h3>
+                <p>Enter your contact information for this booking.</p>
+            </div>
+        </div>
+        <div class="guest-contact-grid">
+            <div class="field">
+                <label for="guest-full-name">Full name</label>
+                <input id="guest-full-name" type="text" name="customer_name"
+                    form="booking-create-form" value="{{ request.POST.customer_name|default:'' }}"
+                    autocomplete="name" required>
+            </div>
+            <div class="field">
+                <label for="guest-email">Email</label>
+                <input id="guest-email" type="email" name="customer_email"
+                    form="booking-create-form" value="{{ request.POST.customer_email|default:'' }}"
+                    autocomplete="email" required>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     {% if is_admin %}
     <section class="create-card client-selection-card">
         <div class="create-card-header">

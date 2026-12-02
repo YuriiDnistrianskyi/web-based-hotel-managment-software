@@ -100,8 +100,8 @@
         </div>
         <div class="admin-booking-client">
           <span class="client-label">Guest</span>
-          <strong>{{ booking.user.first_name }} {{ booking.user.last_name }}</strong>
-          <a href="mailto:{{ booking.user.email }}">{{ booking.user.email }}</a>
+          <strong>{{ booking.customer_name }}</strong>
+          <a href="mailto:{{ booking.user.email }}">{{ booking.customer_email }}</a>
         </div>
         <ul class="admin-booking-services">
           {% for service in booking.services.all %}
