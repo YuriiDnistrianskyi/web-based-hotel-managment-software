@@ -4,7 +4,7 @@
 {% block title %}Bookings | Hotel{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'booking/css/bookings.css' %}">
+<link rel="stylesheet" href="{% static 'booking/css/bookings.css' %}?v=20261202-2">
 {% endblock %}
 
 {% block content %}
@@ -119,6 +119,15 @@
               Cancel
             </button>
           </form>
+          {% if booking.check_in <= today and today < booking.check_out%}
+            <form method="POST" action="{% url 'booking_start' booking.id %}"
+                onsubmit="return confirm('Are you sure you want to start this booking?')">
+              {% csrf_token %}
+              <button type="submit" class="admin-booking-action admin-booking-action--start">
+                Start
+              </button>
+            </form>
+          {% endif %}
           <a href="{% url 'booking_edit' booking.id %}" class="admin-booking-action admin-booking-action--edit">Edit</a>
         </div>
         {% elif booking.status.title == 'InProgress' %}

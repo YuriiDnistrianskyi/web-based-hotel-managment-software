@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.views.generic import ListView
 
 from apps.booking.constants import ConstBookingStatus
@@ -52,6 +54,7 @@ class BookingsView(AdminRequiredMixin, ListView):
             'selected_check_out': self.request.GET.get('check_out', ''),
             'selected_email': self.request.GET.get('email', '').strip(),
             'selected_status': self.request.GET.get('status', ''),
-            'selected_services': self.request.GET.getlist('services', [])
+            'selected_services': self.request.GET.getlist('services', []),
+            'today': date.today()
         })
         return context

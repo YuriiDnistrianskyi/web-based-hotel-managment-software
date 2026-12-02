@@ -87,6 +87,9 @@
 .admin-booking-action:focus-visible { outline: 2px solid #1f5238; outline-offset: 3px; }
 .admin-booking-action--cancel { border-color: #a33e3e; background: #8d3030; }
 .admin-booking-action--cancel:hover { border-color: #c65353; background: #a33e3e; }
+.admin-booking-action--start { border-color: #75531b; background: #75531b; color: #fff2d2; }
+.admin-booking-action--start:hover { border-color: #956b25; background: #8a621f; }
+.admin-booking-action--start:disabled { border-color: #75531b; background: #75531b; color: #fff2d2; opacity: 1; }
 .admin-booking-action--complete { border-color: #377b55; background: #1f5238; }
 .admin-booking-action--complete:hover { border-color: #4b9e6d; background: #2b7049; }
 .admin-booking-actions { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
