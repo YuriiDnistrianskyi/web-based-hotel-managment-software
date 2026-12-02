@@ -1,0 +1,98 @@
+{% extends "admin.html" %}
+{% load static %}
+
+{% block title %}Statistics | Hotel{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'dashboard/css/statistic.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="admin-statistics">
+  <header class="statistics-header">
+    <div>
+      <h2>Statistics</h2>
+      <p>Review hotel revenue and bookings for a selected period.</p>
+    </div>
+  </header>
+
+  <form id="statistics-date-filter" class="statistics-date-filter" method="get" aria-label="Choose statistics date range">
+    <div class="statistics-date-field">
+      <label for="{{ form.start_date.id_for_label }}">From</label>
+      {{ form.start_date }}
+      {{ form.start_date.errors }}
+    </div>
+    <div class="statistics-date-field">
+      <label for="{{ form.end_date.id_for_label }}">To</label>
+      {{ form.end_date }}
+      {{ form.end_date.errors }}
+    </div>
+    {{ form.non_field_errors }}
+  </form>
+  <button class="statistics-filter-submit" type="submit" form="statistics-date-filter">Show statistics</button>
+
+  <section class="statistics-summary" aria-label="Summary for selected dates">
+    <article class="statistics-card statistics-card--revenue">
+      <span class="statistics-card-label">Revenue</span>
+      <strong class="statistics-card-value">{{ total_revenue|default:"—" }} <span>₴</span></strong>
+      <span class="statistics-card-note">For selected dates</span>
+    </article>
+    <article class="statistics-card statistics-card--bookings">
+      <span class="statistics-card-label">Total bookings</span>
+      <strong class="statistics-card-value">{{ total_bookings|default:"—" }}</strong>
+      <span class="statistics-card-note">For selected dates</span>
+    </article>
+    <article class="statistics-card statistics-card--completed">
+      <span class="statistics-card-label">Total completed bookings</span>
+      <strong class="statistics-card-value">{{ total_completed_bookings|default:"—" }}</strong>
+      <span class="statistics-card-note">For selected dates</span>
+    </article>
+    <article class="statistics-card statistics-card--popular">
+      <span class="statistics-card-label">Most popular room type</span>
+      <strong class="statistics-card-value statistics-card-value--text">{{ popular_room_type|default:"—" }}</strong>
+      <span class="statistics-card-note">By number of bookings</span>
+    </article>
+  </section>
+
+  <section class="statistics-breakdown" aria-labelledby="room-type-breakdown-title">
+    <header class="statistics-breakdown-header">
+      <div>
+        <h3 id="room-type-breakdown-title">Bookings by room type</h3>
+        <p>Distribution for the selected date range</p>
+      </div>
+      <span class="statistics-breakdown-total">{{ total_bookings|default:"—" }} bookings</span>
+    </header>
+
+    <div class="statistics-type-list">
+      {% for item in room_type_distribution %}
+      <article class="statistics-type-row">
+        <div class="statistics-type-details">
+          <h4>{{ item.hotel_room__type__title }}</h4>
+          <span>{{ item.bookings_count }} booking{{ item.bookings_count|pluralize }}</span>
+        </div>
+        <div class="statistics-type-chart" role="img" aria-label="{{ item.percentage }} percent">
+          <span class="statistics-type-bar" style="width: {{ item.percentage }}%"></span>
+        </div>
+        <strong class="statistics-type-percent">{{ item.percentage }}%</strong>
+      </article>
+      {% empty %}
+      <p class="statistics-empty">Select a date range to see the booking breakdown.</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<script>
+  const startDate = document.getElementById('id_start_date');
+  const endDate = document.getElementById('id_end_date');
+
+  startDate.addEventListener("change", () => {
+    const next = new Date(startDate.value)
+    next.setDate(next.getDate() + 1)
+    endDate.min = next.toISOString().split("T")[0];
+
+    if (endDate.value && endDate.value < startDate.value) {
+      endDate.value = endDate.min;
+    }
+  })
+</script>
+{% endblock %}
