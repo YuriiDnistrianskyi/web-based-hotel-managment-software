@@ -1,4 +1,3 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.utils.dateparse import parse_date
 from django.views.generic import ListView
 
@@ -9,7 +8,7 @@ from apps.hotel_room.services import hotel_room_service
 from apps.user.constants import ConstUserRole
 
 
-class HomeView(LoginRequiredMixin, ListView):
+class HomeView(ListView):
     model = HotelRoom
     template_name = 'hotel_room/home.html'
     context_object_name = 'rooms'
@@ -17,12 +16,17 @@ class HomeView(LoginRequiredMixin, ListView):
 
     def _parse_int(self, value: str):
         try:
-            return int(value)
-        except (TypeError, ValueError):
+            value = int(value)
+            return value
+        except ValueError:
             return None
 
     def _parse_date(self, value: str):
-        return parse_date(value)
+        try:
+            value = parse_date(value)
+            return value
+        except ValueError:
+            return None
 
     def get_filters(self):
         check_in = self._parse_date(self.request.GET.get("check_in", ""))
@@ -46,11 +50,19 @@ class HomeView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        is_admin = self.request.user.get_role() == ConstUserRole.ADMIN
+
+        is_guest = not self.request.user.is_authenticated
+        is_admin = False
+        if not is_guest:
+            is_admin = self.request.user.get_role() == ConstUserRole.ADMIN
+
+        layout = 'base.html'
+        if is_guest:
+            layout = 'guest.html'
+        elif is_admin:
+            layout = 'admin.html'
 
         context.update({
-            "is_admin": is_admin,
-            "layout_template": "admin.html" if is_admin else "base.html",
             "room_types": ConstRoomType.TYPES,
             "capacities": range(1, 6),
             "check_in": self.request.GET.get("check_in"),
@@ -58,5 +70,8 @@ class HomeView(LoginRequiredMixin, ListView):
             "room_type": self.request.GET.get("room_type"),
             "capacity": str(self.request.GET.get("capacity")),
             "price_max": self.request.GET.get("price_max"),
+            "is_guest": is_guest,
+            "is_admin": is_admin,
+            "layout_template": layout,
         })
         return context
