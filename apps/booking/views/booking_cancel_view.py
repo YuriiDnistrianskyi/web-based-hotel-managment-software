@@ -11,7 +11,7 @@ from apps.user.constants import ConstUserRole
 def cancel_booking(request, booking_id):
     role = request.user.get_role()
     if role == ConstUserRole.USER and booking_service.get_by_id(booking_id).user != request.user:
-        return redirect("history")
+        return redirect("hostory")
 
     booking_service.cancel_booking(booking_id)
-    return redirect("history")
+    return redirect("admin_bookings" if role == ConstUserRole.ADMIN else "history")

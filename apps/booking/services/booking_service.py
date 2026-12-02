@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal
 
 from django.db import transaction
@@ -174,11 +175,12 @@ class BookingService(BaseService[Booking]):
         return price
 
     @transaction.atomic
-    def start_booking(self, obj_id: int):
+    def stay_start(self, obj_id: int):
         # State
-        booking = self._rep.get_by_id(id=obj_id)
+        booking = self._rep.get_by_id(obj_id=obj_id)
         state = BookingStateFactory.create(booking)
         state.start(booking)
+        booking.check_out = max(booking.check_out, date.today())
         self._rep.update(booking)
 
         # Room
@@ -189,9 +191,10 @@ class BookingService(BaseService[Booking]):
     @transaction.atomic
     def complete_booking(self, obj_id: int):
         # State
-        booking = self._rep.get_by_id(obj_id)
+        booking = self._rep.get_by_id(obj_id=obj_id)
         state = BookingStateFactory.create(booking)
         state.complete(booking)
+        booking.check_out = min(booking.check_out, date.today())
         self._rep.update(booking)
 
         # Room
@@ -209,7 +212,7 @@ class BookingService(BaseService[Booking]):
 
     @transaction.atomic
     def cancel_booking(self, obj_id: int):
-        booking = self._rep.get_by_id(obj_id)
+        booking = self._rep.get_by_id(obj_id=obj_id)
         
         state = BookingStateFactory.create(booking)
         state.cancel(booking)
