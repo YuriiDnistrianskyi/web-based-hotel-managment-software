@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends layout_template|default:'base.html' %}
 {% load static %}
 
 {% block title %}Hotel — New Booking{% endblock %}
@@ -9,12 +9,12 @@
 
 {% block content %}
 
-<section class="page-header">
-    <h2>New booking</h2>
-    <p>Choose your dates, guests and additional services.</p>
+<section class="page-header{% if is_admin %} page-header--admin{% endif %}">
+    <h2>{% if is_admin %}New Booking{% else %}New booking{% endif %}</h2>
+    <p>{% if is_admin %}Create a new booking for a client.{% else %}Choose your dates, guests and additional services.{% endif %}</p>
 </section>
 
-<section class="create-booking">
+<section class="create-booking{% if is_admin %} create-booking--admin{% endif %}">
 
     <div class="create-card">
 
@@ -50,10 +50,56 @@
 
     </div>
 
+    {% if is_admin %}
+    <section class="create-card client-selection-card">
+        <div class="create-card-header">
+            <div>
+                <h3>Client</h3>
+                <p>Choose the client for this booking.</p>
+            </div>
+        </div>
+        <div class="client-selection-grid">
+            <div class="field">
+                <form class="client-email-form" method="get">
+                    <label for="booking-client-email">Find client by email</label>
+                    <input 
+                        id="booking-client-email" 
+                        type="email" 
+                        name="client_email" 
+                        list="booking-client-email-options" 
+                        value="{{ selected_client.email|default:'' }}"
+                        placeholder="Enter or select an email" 
+                    >
+                    <datalist id="booking-client-email-options">
+                        {% for client in clients %}
+                        <option value="{{ client.email }}" label="{{ client.first_name }} {{ client.last_name }}"></option>
+                        {% endfor %}
+                    </datalist>
+
+                    <button class="select-client-button" type="submit">Select client</button>
+                </form>
+            </div>
+            <div class="selected-client-name" aria-live="polite">
+                <span>Selected client</span>
+                {% if selected_client %}
+                <strong>{{ selected_client.first_name }} {{ selected_client.last_name }}</strong>
+                {% else %}
+                <strong class="selected-client-placeholder">Choose a client to display their name</strong>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     <form method="POST" class="create-card" id="booking-create-form"
         data-price-url="{% url 'booking_price' hotel_room.id %}">
 
         {% csrf_token %}
+        <input
+            type="hidden"
+            name="client_id"
+            value="{{ selected_client.id|default:'' }}"
+        >
 
         <div class="create-card-header">
             <div>

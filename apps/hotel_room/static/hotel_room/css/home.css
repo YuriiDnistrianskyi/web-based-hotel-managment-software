@@ -27,6 +27,9 @@
 .home-page--admin .booking .btn { background: #1f5238; }
 .home-page--admin .booking .btn:hover { background: #3f8f63; }
 .home-page--admin .rooms h3 { color: #fff; }
+.home-page--admin .room-meta,
+.home-page--admin .price span { color: #66736b; }
+.home-page--admin .room-type { color: #1d2a22; }
 
 .hero {
   min-height: 420px;

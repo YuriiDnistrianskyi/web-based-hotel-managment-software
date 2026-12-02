@@ -11,7 +11,7 @@ from apps.booking.views.history_view import HistoryView
 urlpatterns = [
     path('dashboard/bookings/', BookingsView.as_view(), name='admin_bookings'),
     path('bookings/', HistoryView.as_view(), name='history'),
-    path('bookings/create/<int:hotel_room_id>', BookingCreateView.as_view(), name='booking_create'),
+    path('bookings/create/room/<int:hotel_room_id>', BookingCreateView.as_view(), name='booking_create'),
     path('bookings/edit/<int:pk>', BookingUpdateView.as_view(), name='booking_edit'),
     path('bookings/<int:booking_id>/cancel/', cancel_booking, name='booking_cancel'),
     path('bookings/<int:booking_id>/complete/', complete_booking, name='booking_complete'),

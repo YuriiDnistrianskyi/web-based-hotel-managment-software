@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 
 from django import forms
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404
 from django.urls import reverse_lazy
 from django.views.generic import FormView
@@ -9,10 +10,11 @@ from apps.booking.exceptions.booking_exists_exception import BookingExistsExcept
 from apps.booking.forms.booking_create_form import BookingCreateForm
 from apps.booking.services import booking_service
 from apps.hotel_room.services import hotel_room_service
-from apps.user.mixins import UserRequiredMixin
+from apps.user.constants import ConstUserRole
+from apps.user.services import user_service
 
 
-class BookingCreateView(UserRequiredMixin, FormView):
+class BookingCreateView(LoginRequiredMixin, FormView):
     form_class = BookingCreateForm
     template_name = 'booking/create.html'
     success_url = reverse_lazy('home')
@@ -26,11 +28,6 @@ class BookingCreateView(UserRequiredMixin, FormView):
             raise Http404
 
         return super().dispatch(request, *args, **kwargs)
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['hotel_room'] = self.hotel_room
-        return context
 
     def get_initial(self):
         initial = super().get_initial()
@@ -54,8 +51,14 @@ class BookingCreateView(UserRequiredMixin, FormView):
     def form_valid(self, form):
         try:
             data = form.cleaned_data
+
+            is_admin = self.request.user.get_role() == ConstUserRole.ADMIN
+            user_id = self.request.POST.get('client_id') if is_admin else self.request.user.id
+            if not user_id:
+                raise forms.ValidationError("No client selected, or the client does not exist")
+
             booking_service.create(
-                user=self.request.user,
+                user_id=user_id,
                 check_in=data.get('check_in'),
                 check_out=data.get('check_out'),
                 number_of_guests=data.get('number_of_guests'),
@@ -70,3 +73,25 @@ class BookingCreateView(UserRequiredMixin, FormView):
         except BookingExistsException as error:
             form.add_error(None, error)
             return self.form_invalid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        is_admin = self.request.user.get_role() == ConstUserRole.ADMIN
+
+        client_email = self.request.GET.get("client_email", "").strip()
+        selected_client = user_service.get_by_email(email=client_email)
+
+        context.update({
+            'hotel_room': self.hotel_room,
+            'is_admin': is_admin,
+            'layout_template': 'admin.html' if is_admin else 'base.html',
+            'clients': user_service.get(
+                role__title=ConstUserRole.USER,
+                is_active=True
+                ) 
+                if is_admin else None,
+            'selected_client': selected_client
+        })
+
+        return context

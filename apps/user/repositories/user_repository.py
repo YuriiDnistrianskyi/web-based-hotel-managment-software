@@ -6,4 +6,7 @@ class UserRepository(BaseRepository[User]):
     _class_type = User
 
     def get_active_by_email(self, email):
-        return self._class_type.objects.get(email=email, is_active=True)
+        try:
+            return self._class_type.objects.get(email=email, is_active=True)
+        except User.DoesNotExist:
+            return None

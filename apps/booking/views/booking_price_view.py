@@ -11,7 +11,7 @@ from apps.user.role_required import role_required
 
 
 @login_required
-@role_required(ConstUserRole.USER)
+@role_required(ConstUserRole.USER, ConstUserRole.ADMIN)
 @require_POST
 def booking_price(request, hotel_room_id: int):
     data = json.loads(request.body)

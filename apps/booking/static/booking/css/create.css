@@ -1,4 +1,6 @@
 .page-header { padding: 40px 48px 8px; }
+.page-header--admin h2 { color: #fff; }
+.page-header--admin p { color: #9aa5a0; }
 
 .create-booking {
     padding: 24px 48px 48px;
@@ -101,6 +103,69 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
+}
+
+.client-selection-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 20px;
+}
+
+.client-email-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px 10px;
+}
+
+.client-email-form label { grid-column: 1 / -1; }
+
+.select-client-button {
+    min-height: 46px;
+    padding: 0 17px;
+    border: 1px solid #377b55;
+    border-radius: 10px;
+    background: #1f5238;
+    color: #fff;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.select-client-button:hover { transform: translateY(-1px); background: #3f8f63; }
+.select-client-button:focus-visible { outline: 2px solid #5fbf87; outline-offset: 3px; }
+
+.selected-client-name {
+    display: flex;
+    min-height: 46px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 13px;
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+    background: #f7faf8;
+}
+
+.selected-client-name span {
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 600;
+}
+
+.selected-client-name strong {
+    color: #263b30;
+    font-size: .92rem;
+}
+
+.selected-client-name .selected-client-placeholder {
+    color: var(--muted);
+    font-size: .84rem;
+    font-weight: 400;
 }
 
 .create-booking .field {
@@ -294,6 +359,15 @@
     background: #dfeae3;
 }
 
+.create-booking--admin .create-card-header p,
+.create-booking--admin .room-preview-info p,
+.create-booking--admin .field label,
+.create-booking--admin .price-row,
+.create-booking--admin .selected-client-name span,
+.create-booking--admin .selected-client-name .selected-client-placeholder { color: #66736b; }
+.create-booking--admin .create-card { color: #1d2a22; }
+.create-booking--admin .room-type { color: #1f5238; }
+
 @media (max-width: 900px) {
     .services-grid {
         grid-template-columns: 1fr;
@@ -309,12 +383,18 @@
         grid-template-columns: 1fr;
     }
 
+    .client-selection-grid {
+        grid-template-columns: 1fr;
+    }
+
     .create-booking .field-guests {
         max-width: none;
     }
 }
 
 @media (max-width: 550px) {
+    .client-email-form { grid-template-columns: 1fr; }
+
     .create-card {
         padding: 20px 16px;
     }
