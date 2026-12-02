@@ -149,6 +149,7 @@
 
     </form>
 
+    {% if booking.status.title == 'Confirmed' %}
     <div class="cancel-card">
 
         <div>
@@ -171,6 +172,7 @@
         </form>
 
     </div>
+    {% endif %}
 
 </section>
 <script src="{% static 'booking/js/edit.js' %}"></script>

@@ -4,6 +4,7 @@ from django.db import transaction
 
 from apps.booking.booking_state_factory import BookingStateFactory
 from apps.booking.calculators.calculator_manager import CalculatorManager
+from apps.booking.constants import ConstBonuses
 from apps.booking.constants.const_booking_status import ConstBookingStatus
 from apps.booking.exceptions.booking_exists_exception import BookingExistsException
 from apps.booking.models.booking import Booking
@@ -11,8 +12,11 @@ from apps.booking.repositories.booking_status_repository import BookingStatusRep
 from apps.booking.repositories.booking_to_service_repository import (
     BookingToServiceRepository,
 )
+from apps.hotel_room.constants import ConstRoomStatus
 from apps.hotel_room.models.hotel_room import HotelRoom
+from apps.hotel_room.repositories import RoomStatusRepository
 from apps.hotel_room.repositories.hotel_room_repository import HotelRoomRepository
+from apps.user.repositories import UserRepository
 from core.base_repository import BaseRepository
 from core.base_service import BaseService
 
@@ -22,12 +26,16 @@ class BookingService(BaseService[Booking]):
         rep: BaseRepository, 
         booking_status_rep: BookingStatusRepository, 
         booking_to_service_rep: BookingToServiceRepository,
-        hotel_room_rep: HotelRoomRepository
+        hotel_room_rep: HotelRoomRepository,
+        hotel_room_status_rep: RoomStatusRepository,
+        user_rep: UserRepository
     ):
         super().__init__(rep)
         self._booking_status_rep = booking_status_rep
         self._booking_to_service_rep = booking_to_service_rep
         self._hotel_room_rep = hotel_room_rep
+        self._hotel_room_status_rep = hotel_room_status_rep
+        self._user_rep = user_rep
 
     def get(self, **filters):
         services = filters.pop('cf_services', [])
@@ -165,20 +173,41 @@ class BookingService(BaseService[Booking]):
 
         return price
 
+    @transaction.atomic
     def start_booking(self, obj_id: int):
+        # State
         booking = self._rep.get_by_id(id=obj_id)
-
         state = BookingStateFactory.create(booking)
         state.start(booking)
         self._rep.update(booking)
 
+        # Room
+        room = booking.hotel_room
+        room.status = self._hotel_room_status_rep.get_by_title(ConstRoomStatus.OCCUPIED)
+        self._hotel_room_rep.update(room)
+
+    @transaction.atomic
     def complete_booking(self, obj_id: int):
+        # State
         booking = self._rep.get_by_id(obj_id)
-        
         state = BookingStateFactory.create(booking)
         state.complete(booking)
         self._rep.update(booking)
 
+        # Room
+        room = booking.hotel_room
+        room.status = self._hotel_room_status_rep.get_by_title(ConstRoomStatus.VACANT)
+        self._hotel_room_rep.update(room)
+
+        # Bonus
+        user = booking.user
+        days = (booking.check_out - booking.check_in).days
+        user.bonuses += ConstBonuses.DAY * days
+        for service in booking.services.all():
+            user.bonuses += service.bonus if service.bonus else 1
+        self._user_rep.update(user)
+
+    @transaction.atomic
     def cancel_booking(self, obj_id: int):
         booking = self._rep.get_by_id(obj_id)
         

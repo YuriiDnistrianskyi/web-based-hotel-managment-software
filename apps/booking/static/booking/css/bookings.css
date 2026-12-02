@@ -82,6 +82,13 @@
 .admin-booking-client a:hover { text-decoration: underline; }
 .admin-booking-services { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0; padding: 13px 0 0; border-top: 1px solid #eef1ee; list-style: none; }
 .admin-booking-services li { padding: 4px 12px; border: 1px solid #cfe0d5; border-radius: 999px; color: #1f5238; font-size: .82rem; font-weight: 600; }
+.admin-booking-action { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; align-self: flex-start; margin-top: 2px; padding: 0 15px; border: 1px solid transparent; border-radius: 9px; color: #fff; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+.admin-booking-action:hover { transform: translateY(-1px); }
+.admin-booking-action:focus-visible { outline: 2px solid #1f5238; outline-offset: 3px; }
+.admin-booking-action--cancel { border-color: #a33e3e; background: #8d3030; }
+.admin-booking-action--cancel:hover { border-color: #c65353; background: #a33e3e; }
+.admin-booking-action--complete { border-color: #377b55; background: #1f5238; }
+.admin-booking-action--complete:hover { border-color: #4b9e6d; background: #2b7049; }
 
 .admin-bookings-empty { grid-column: 1 / -1; padding: 56px 20px; border: 1px dashed #3a4540; border-radius: 16px; color: var(--booking-muted); text-align: center; }
 .admin-bookings-empty-icon { display: block; margin-bottom: 8px; color: var(--booking-green); font-size: 2.1rem; }

@@ -4,9 +4,10 @@ from apps.booking.constants.const_booking_status import ConstBookingStatus
 from apps.booking.services import booking_service
 from apps.hotel_room.constants.const_room_status import ConstRoomStatus
 from apps.hotel_room.services import hotel_room_service
+from apps.user.mixins import AdminRequiredMixin
 
 
-class DashboardView(TemplateView):
+class DashboardView(AdminRequiredMixin, TemplateView):
     template_name = 'dashboard/dashboard.html'
 
     def get_context_data(self, **kwargs):

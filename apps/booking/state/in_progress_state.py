@@ -6,7 +6,7 @@ from .base_state import BaseState
 
 
 class InProgressState(BaseState):
-    def complet(self, booking):
+    def complete(self, booking):
         booking.status = booking_status_rep.get_by_title(
             title=ConstBookingStatus.COMPLETED
         )

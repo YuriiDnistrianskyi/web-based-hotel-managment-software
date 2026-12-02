@@ -8,7 +8,7 @@ class BaseState(ABC):
     def start(self, booking: Booking):
         raise BookingStateException(f"Can't start booking: {booking.id}")
 
-    def complet(self, booking: Booking):
+    def complete(self, booking: Booking):
         raise BookingStateException(f"Can't complete booking: {booking.id}")
 
     def cancel(self, booking: Booking):
