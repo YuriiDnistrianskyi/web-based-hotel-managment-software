@@ -8,10 +8,6 @@ class EmailService:
 
         user_email = user.email if user else email
 
-        print('-' * 30)
-        print('Test')
-        print(subject)
-
         send_mail(
             subject=subject,
             message=message,

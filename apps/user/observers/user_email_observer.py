@@ -1,6 +1,6 @@
 import logging
 
-from apps.user.constants import ConstUserEvent
+from apps.user.constants import ConstUserEvent, ConstUserRole
 from apps.user.models import User
 from core.email import EmailTemplateService, email_service
 
@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 class UserEmailObserver(IUserObserver):
     def update(self, user: User, event: ConstUserEvent):
         try:
+            if user.get_role != ConstUserRole.USER:
+                return
+
             subject = None
             if event == ConstUserEvent.REGISTERED:
                 subject = 'Success registration'

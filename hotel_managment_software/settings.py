@@ -45,7 +45,9 @@ INSTALLED_APPS = [
     'apps.user',
     'apps.hotel_room',
     'apps.booking',
-    'apps.dashboard'
+    'apps.dashboard',
+
+    'core'
 ]
 
 MIDDLEWARE = [
