@@ -30,7 +30,14 @@ class EmailTemplateService:
     def get_msg_complete_booking(
         booking: Booking
     ) -> str:
-        pass
+        return (
+            f'Hello, {booking.customer_name}!\n\n'
+            'Your stay has been successfully completed. '
+            'Thank you for choosing our hotel!\n\n'
+            f'Check-in: {booking.check_in}\n'
+            f'Check-out: {booking.check_out}\n\n'
+            'We hope to see you again!'
+        )
 
     @staticmethod
     def get_msg_cancel_booking(

@@ -39,10 +39,16 @@ class HotelRoomService(BaseService[HotelRoom]):
             rooms = rooms.filter(price__lte=filters["price_max"])
 
         if filters.get("check_in") and filters.get("check_out"):
-            busy_rooms = self.__booking_rep.get(
+            bookings = self.__booking_rep.get(
                 check_in__lt=filters["check_out"],
-                check_out__gt=filters["check_in"]
-            ).values("hotel_room_id")
+                check_out__gt=filters["check_in"],
+            )
+            bookings = bookings.exclude(status__title__in=[
+                    ConstBookingStatus.CANCELLED,
+                    ConstBookingStatus.COMPLETED
+                ]
+            )
+            busy_rooms = bookings.values("hotel_room_id")
             rooms = rooms.exclude(id__in=busy_rooms)
 
         return rooms
