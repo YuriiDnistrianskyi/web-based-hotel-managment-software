@@ -5,14 +5,15 @@ from django.db import transaction
 
 from apps.booking.booking_state_factory import BookingStateFactory
 from apps.booking.calculators.calculator_manager import CalculatorManager
-from apps.booking.constants import ConstBonuses
-from apps.booking.constants.const_booking_status import ConstBookingStatus
+from apps.booking.constants import ConstBonuses, ConstBookingEvent, ConstBookingStatus
 from apps.booking.exceptions import BookingExistsException, InsufficientDataException
 from apps.booking.models.booking import Booking
+from apps.booking.observers import IBookingObserver
 from apps.booking.repositories.booking_status_repository import BookingStatusRepository
 from apps.booking.repositories.booking_to_service_repository import (
     BookingToServiceRepository,
 )
+from apps.booking.services.email_template_service import EmailTemplateService
 from apps.hotel_room.constants import ConstRoomStatus
 from apps.hotel_room.models.hotel_room import HotelRoom
 from apps.hotel_room.repositories import RoomStatusRepository
@@ -29,7 +30,8 @@ class BookingService(BaseService[Booking]):
         booking_to_service_rep: BookingToServiceRepository,
         hotel_room_rep: HotelRoomRepository,
         hotel_room_status_rep: RoomStatusRepository,
-        user_rep: UserRepository
+        user_rep: UserRepository,
+        observers: list[IBookingObserver]
     ):
         super().__init__(rep)
         self._booking_status_rep = booking_status_rep
@@ -37,6 +39,7 @@ class BookingService(BaseService[Booking]):
         self._hotel_room_rep = hotel_room_rep
         self._hotel_room_status_rep = hotel_room_status_rep
         self._user_rep = user_rep
+        self._observers = observers
 
     def get(self, **filters):
         services = filters.pop('cf_services', [])
@@ -103,6 +106,10 @@ class BookingService(BaseService[Booking]):
                 price=price
             )
 
+        transaction.on_commit(
+            lambda: self.notify_observers(result, ConstBookingEvent.CREATED)
+        )
+
         return result
 
     @transaction.atomic
@@ -140,6 +147,10 @@ class BookingService(BaseService[Booking]):
                 service=service,
                 price = price
             )
+
+        transaction.on_commit(
+            lambda: self.notify_observers(result, ConstBookingEvent.UPDATED)
+        )
 
         return result
 
@@ -223,6 +234,10 @@ class BookingService(BaseService[Booking]):
             user.bonuses += service.bonus if service.bonus else 1
         self._user_rep.update(user)
 
+        transaction.on_commit(
+            lambda: self.notify_observers(booking, ConstBookingEvent.COMPLETED)
+        )
+
     @transaction.atomic
     def cancel_booking(self, obj_id: int):
         booking = self._rep.get_by_id(obj_id=obj_id)
@@ -230,3 +245,11 @@ class BookingService(BaseService[Booking]):
         state = BookingStateFactory.create(booking)
         state.cancel(booking)
         self._rep.update(booking)
+
+        transaction.on_commit(
+            lambda: self.notify_observers(booking, ConstBookingEvent.CANCELLED)
+        )
+
+    def notify_observers(self, booking: Booking, event: ConstBookingEvent):
+        for observer in self._observers:
+            observer.update(booking, event)

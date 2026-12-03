@@ -3,7 +3,6 @@ from apps.user.models import User
 
 
 class EmailTemplateService:
-
     @staticmethod
     def get_msg_create_booking(
         booking: Booking
