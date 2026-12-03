@@ -7,6 +7,33 @@ const serviceCheckboxes = document.querySelectorAll(
     'input[name="services"]'
 );
 
+const clientModeRadios = document.querySelectorAll(
+    'input[name="admin_client_mode"]'
+);
+const existingClientPanel = document.querySelector('.client-mode-panel--existing');
+const guestClientPanel = document.querySelector('.client-mode-panel--guest');
+
+function updateClientMode() {
+    if (!existingClientPanel || !guestClientPanel || clientModeRadios.length === 0) {
+        return;
+    }
+
+    const guestMode = document.getElementById('admin-client-guest').checked;
+    existingClientPanel.hidden = guestMode;
+    guestClientPanel.hidden = !guestMode;
+    existingClientPanel.style.display = guestMode ? 'none' : '';
+    guestClientPanel.style.display = guestMode ? '' : 'none';
+
+    guestClientPanel.querySelectorAll('input').forEach(input => {
+        input.disabled = !guestMode;
+    });
+}
+
+clientModeRadios.forEach(radio => {
+    radio.addEventListener('change', updateClientMode);
+});
+updateClientMode();
+
 const today = new Date();
 const todayStr = today.toISOString().split("T")[0];
 checkin.min = todayStr;

@@ -63,7 +63,10 @@ class BookingCreateView(FormView):
             if role == ConstUserRole.ADMIN:
                 user_id = self.request.POST.get('client_id')
                 if not user_id:
-                    raise forms.ValidationError("No client selected, or the client does not exist")
+                    customer_email = self.request.POST.get('customer_email')
+                    customer_name = self.request.POST.get('customer_name')
+                    if not customer_email or not customer_name:
+                        raise forms.ValidationError("No client selected")
             elif role == ConstUserRole.GUEST:
                 user_id = None
                 customer_email = self.request.POST.get('customer_email')
