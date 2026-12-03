@@ -76,11 +76,13 @@
             <div class="room-status-button room-status-button--make">Make:</div>
             {% for status in room_statuses %}
               {% if room.status.title != status %}
-              <form method="post" action="{% url 'admin_room_status_edit' room.id status %}"
-                onsubmit="return confirm('Are you sure you want to make {{ status|escapejs }} hotel room {{ room.number|escapejs }}?')" >
-                {% csrf_token %}
-                <button class="room-status-button room-status-button--{{ status|slugify }}" type="submit">{{ status }}</button>
-              </form>
+                {% if status != 'Occupied' %}
+                <form method="post" action="{% url 'admin_room_status_edit' room.id status %}"
+                  onsubmit="return confirm('Are you sure you want to make {{ status|escapejs }} hotel room {{ room.number|escapejs }}?')" >
+                  {% csrf_token %}
+                  <button class="room-status-button room-status-button--{{ status|slugify }}" type="submit">{{ status }}</button>
+                </form>
+                {% endif %}
               {% endif %}
             {% endfor %}
           </div>
