@@ -1,0 +1,2 @@
+class ConstUserEvent:
+    REGISTERED = 'Registered'

@@ -13,7 +13,6 @@ from apps.booking.repositories.booking_status_repository import BookingStatusRep
 from apps.booking.repositories.booking_to_service_repository import (
     BookingToServiceRepository,
 )
-from apps.booking.services.email_template_service import EmailTemplateService
 from apps.hotel_room.constants import ConstRoomStatus
 from apps.hotel_room.models.hotel_room import HotelRoom
 from apps.hotel_room.repositories import RoomStatusRepository
@@ -21,6 +20,7 @@ from apps.hotel_room.repositories.hotel_room_repository import HotelRoomReposito
 from apps.user.repositories import UserRepository
 from core.base_repository import BaseRepository
 from core.base_service import BaseService
+from core.email import EmailTemplateService
 
 
 class BookingService(BaseService[Booking]):
@@ -228,11 +228,12 @@ class BookingService(BaseService[Booking]):
 
         # Bonus
         user = booking.user
-        days = (booking.check_out - booking.check_in).days
-        user.bonuses += ConstBonuses.DAY * days
-        for service in booking.services.all():
-            user.bonuses += service.bonus if service.bonus else 1
-        self._user_rep.update(user)
+        if user:
+            days = (booking.check_out - booking.check_in).days
+            user.bonuses += ConstBonuses.DAY * days
+            for service in booking.services.all():
+                user.bonuses += service.bonus if service.bonus else 1
+            self._user_rep.update(user)
 
         transaction.on_commit(
             lambda: self.notify_observers(booking, ConstBookingEvent.COMPLETED)

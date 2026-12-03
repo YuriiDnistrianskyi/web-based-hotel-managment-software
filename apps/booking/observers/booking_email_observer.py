@@ -2,8 +2,7 @@ import logging
 
 from apps.booking.constants import ConstBookingEvent
 from apps.booking.models import Booking
-from apps.booking.services import email_service
-from apps.booking.services.email_template_service import EmailTemplateService
+from core.email import EmailTemplateService, email_service
 
 from .i_booking_observer import IBookingObserver
 
@@ -24,7 +23,7 @@ class BookingEmailObserver(IBookingObserver):
                 subject = 'Booking completed'
                 message = EmailTemplateService.get_msg_complete_booking(booking)
             elif event == ConstBookingEvent.CANCELLED:
-                subject = 'Booking canceled'
+                subject = 'Booking cancelled'
                 message = EmailTemplateService.get_msg_cancel_booking(booking)
             else:
                 return
