@@ -138,7 +138,8 @@
         </div>
 
         <div class="form-actions">
-            <a href="{% if is_admin %}{% url 'admin_bookings' %}{% else %}{% url 'history' %}{% endif %}" class="btn-secondary">
+            {% url 'home' as default_url %}
+            <a href="{{ request.META.HTTP_REFERER|default:default_url }}" class="btn-secondary">
                 Back
             </a>
 

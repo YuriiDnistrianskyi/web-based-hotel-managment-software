@@ -1,17 +1,12 @@
 import json
 from datetime import date
 
-from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
 from apps.booking.services import booking_service, service_service
-from apps.user.constants import ConstUserRole
-from apps.user.role_required import role_required
 
 
-@login_required
-@role_required(ConstUserRole.USER, ConstUserRole.ADMIN)
 @require_POST
 def booking_price(request, hotel_room_id: int):
     data = json.loads(request.body)

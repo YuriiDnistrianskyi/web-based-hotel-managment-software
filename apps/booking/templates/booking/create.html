@@ -50,42 +50,94 @@
 
     </div>
 
+    {% if is_guest %}
+    <section class="create-card guest-contact-card">
+        <div class="create-card-header">
+            <div>
+                <h3>Your details</h3>
+                <p>Enter your contact information for this booking.</p>
+            </div>
+        </div>
+        <div class="guest-contact-grid">
+            <div class="field">
+                <label for="guest-full-name">Full name</label>
+                <input id="guest-full-name" type="text" name="customer_name"
+                    form="booking-create-form" value="{{ request.POST.customer_name|default:'' }}"
+                    autocomplete="name" required>
+            </div>
+            <div class="field">
+                <label for="guest-email">Email</label>
+                <input id="guest-email" type="email" name="customer_email"
+                    form="booking-create-form" value="{{ request.POST.customer_email|default:'' }}"
+                    autocomplete="email" required>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     {% if is_admin %}
     <section class="create-card client-selection-card">
         <div class="create-card-header">
             <div>
                 <h3>Client</h3>
-                <p>Choose the client for this booking.</p>
+                <p>Choose whether to book for an existing client or enter guest details.</p>
             </div>
         </div>
-        <div class="client-selection-grid">
-            <div class="field">
-                <form class="client-email-form" method="get">
-                    <label for="booking-client-email">Find client by email</label>
-                    <input 
-                        id="booking-client-email" 
-                        type="email" 
-                        name="client_email" 
-                        list="booking-client-email-options" 
-                        value="{{ selected_client.email|default:'' }}"
-                        placeholder="Enter or select an email" 
-                    >
-                    <datalist id="booking-client-email-options">
-                        {% for client in clients %}
-                        <option value="{{ client.email }}" label="{{ client.first_name }} {{ client.last_name }}"></option>
+        <div class="client-mode-options" role="radiogroup" aria-label="Booking client type">
+            <label class="client-mode-option" for="admin-client-existing">
+                <input id="admin-client-existing" type="radio" name="admin_client_mode" value="existing" form="booking-create-form" checked>
+                <span><strong>Existing user</strong><small>Select a registered client by email.</small></span>
+            </label>
+            <label class="client-mode-option" for="admin-client-guest">
+                <input id="admin-client-guest" type="radio" name="admin_client_mode" value="guest" form="booking-create-form">
+                <span><strong>Guest</strong><small>Enter a name and email for a new client.</small></span>
+            </label>
+        </div>
+        <div class="client-mode-panel client-mode-panel--existing">
+            <div class="client-selection-grid">
+                <div class="field">
+                    <form class="client-email-form" method="get">
+                        <label for="booking-client-email">Find client by email</label>
+                        <input id="booking-client-email" type="email" name="client_email"
+                            list="booking-client-email-options" value="{{ selected_client.email|default:'' }}"
+                            placeholder="Enter or select an email">
+                        {% for key, value in request.GET.items %}
+                            {% if key != 'client_email' %}
+                            <input type="hidden" name="{{ key }}" value="{{ value }}">
+                            {% endif %}
                         {% endfor %}
-                    </datalist>
-
-                    <button class="select-client-button" type="submit">Select client</button>
-                </form>
+                        <datalist id="booking-client-email-options">
+                            {% for client in clients %}
+                            <option value="{{ client.email }}" label="{{ client.first_name }} {{ client.last_name }}"></option>
+                            {% endfor %}
+                        </datalist>
+                        <button class="select-client-button" type="submit">Select client</button>
+                    </form>
+                </div>
+                <div class="selected-client-name" aria-live="polite">
+                    <span>Selected client</span>
+                    {% if selected_client %}
+                    <strong>{{ selected_client.first_name }} {{ selected_client.last_name }}</strong>
+                    {% else %}
+                    <strong class="selected-client-placeholder">Choose a client to display their name</strong>
+                    {% endif %}
+                </div>
             </div>
-            <div class="selected-client-name" aria-live="polite">
-                <span>Selected client</span>
-                {% if selected_client %}
-                <strong>{{ selected_client.first_name }} {{ selected_client.last_name }}</strong>
-                {% else %}
-                <strong class="selected-client-placeholder">Choose a client to display their name</strong>
-                {% endif %}
+        </div>
+        <div class="client-mode-panel client-mode-panel--guest">
+            <div class="guest-contact-grid">
+                <div class="field">
+                    <label for="admin-guest-full-name">Full name</label>
+                    <input id="admin-guest-full-name" type="text" name="customer_name"
+                        form="booking-create-form" value="{{ request.POST.customer_name|default:'' }}"
+                        autocomplete="name">
+                </div>
+                <div class="field">
+                    <label for="admin-guest-email">Email</label>
+                    <input id="admin-guest-email" type="email" name="customer_email"
+                        form="booking-create-form" value="{{ request.POST.customer_email|default:'' }}"
+                        autocomplete="email">
+                </div>
             </div>
         </div>
     </section>
@@ -187,7 +239,8 @@
         </div>
 
         <div class="form-actions">
-            <a href="{% url 'home' %}" class="btn-secondary">
+            {% url 'home' as default_url %}
+            <a href="{{ request.META.HTTP_REFERER|default:default_url}}" class="btn-secondary">
                 Back
             </a>
 

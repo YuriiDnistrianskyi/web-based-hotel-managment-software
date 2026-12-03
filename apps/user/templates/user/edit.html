@@ -86,7 +86,8 @@
             </div>
 
             <div class="form-actions">
-                <a href="{% url 'account' %}" class="btn-secondary">
+                {% url 'account' as default_url%}
+                <a href="{{ request.META.HTTP_REFERER|default:default_url }}" class="btn-secondary">
                     Back
                 </a>
 
