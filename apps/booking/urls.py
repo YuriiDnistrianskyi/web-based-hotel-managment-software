@@ -13,10 +13,10 @@ urlpatterns = [
     path('dashboard/bookings/', BookingsView.as_view(), name='admin_bookings'),
     path('bookings/', HistoryView.as_view(), name='history'),
     path('bookings/create/room/<int:hotel_room_id>', BookingCreateView.as_view(), name='booking_create'),
-    path('bookings/edit/<int:pk>', BookingUpdateView.as_view(), name='booking_edit'),
+    path('bookings/<int:pk>/edit', BookingUpdateView.as_view(), name='booking_edit'),
     path('bookings/<int:booking_id>/cancel/', cancel_booking, name='booking_cancel'),
     path('bookings/<int:booking_id>/start/', stay_start, name='booking_start'),
     path('bookings/<int:booking_id>/complete/', complete_booking, name='booking_complete'),
-    path('bookings/price/<int:hotel_room_id>', booking_price, name='booking_price'),
+    path('bookings/price/<int:hotel_room_id>/', booking_price, name='booking_price'),
     path('dashboard/bookings/', BookingsView.as_view(), name='admin_bookings')
 ]

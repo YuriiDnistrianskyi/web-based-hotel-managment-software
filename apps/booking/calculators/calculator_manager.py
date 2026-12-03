@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 class CalculatorManager:
-    CALCULATORS = {
+    __CALCULATORS = {
         'Meals': ByGuestsByDaysCalculator,
         'Transfer': OneTimeCalculator,
         'SPA': OneTimeCalculator
@@ -20,7 +20,7 @@ class CalculatorManager:
     def calculate(cls, service: Service, booking: Booking | None=None, **additional_data) -> Decimal:
         price = Decimal('0.00')
 
-        calculator_class = cls.CALCULATORS.get(service.title)
+        calculator_class = cls.__CALCULATORS.get(service.title)
         if calculator_class:
             calculator = calculator_class()
             price += calculator.calculate(
