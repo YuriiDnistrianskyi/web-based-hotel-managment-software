@@ -4,7 +4,7 @@
 {% block title %}Add room | Hotel{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'dashboard/css/rooms.css' %}">
+<link rel="stylesheet" href="{% static 'hotel_room/css/rooms.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -58,7 +58,8 @@
       </div>
     </div>
     <div class="room-form-actions">
-      <a class="room-cancel-button" href="{% url 'admin_rooms' %}">Cancel</a>
+      {% url 'admin_rooms' as default_url %}
+      <a class="room-cancel-button" href="{{ request.META.HTTP_REFERER|default:default_url }}">Cancel</a>
       <button class="room-create-button" type="submit">Create room</button>
     </div>
   </form>
