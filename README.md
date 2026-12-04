@@ -13,7 +13,8 @@
 ### Use Case Diagram
 
 <!-- Додати Use Case Diagram -->
-<img width="2814" height="4256" alt="UseCase діаграма" src="https://github.com/user-attachments/assets/c267748a-3118-4751-9a5c-868e426f52aa" />
+<img width="2814" height="4260" alt="UseCase діаграма" src="https://github.com/user-attachments/assets/f84ac2ba-754c-43b6-8722-a13a00b72108" />
+
 
 ### Class Diagram
 
