@@ -2,7 +2,7 @@ import logging
 
 from apps.user.constants import ConstUserEvent, ConstUserRole
 from apps.user.models import User
-from core.email import EmailTemplateService, email_service
+from core.services import EmailTemplateService, email_service
 
 from .i_user_observer import IUserObserver
 

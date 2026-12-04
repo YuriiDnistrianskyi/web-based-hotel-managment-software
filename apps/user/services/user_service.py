@@ -4,7 +4,7 @@ from apps.user.constants import ConstUserEvent
 from apps.user.hashed_facade import HashedFacade
 from apps.user.models.user import User
 from apps.user.observers import IUserObserver
-from core.base_service import BaseService
+from core.services.base_service import BaseService
 
 
 class UserService(BaseService[User]):

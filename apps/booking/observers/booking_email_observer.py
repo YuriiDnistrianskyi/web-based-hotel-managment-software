@@ -2,7 +2,7 @@ import logging
 
 from apps.booking.constants import ConstBookingEvent
 from apps.booking.models import Booking
-from core.email import EmailTemplateService, email_service
+from core.services import EmailTemplateService, email_service
 
 from .i_booking_observer import IBookingObserver
 

@@ -8,7 +8,7 @@ from apps.hotel_room.models.hotel_room import HotelRoom
 from apps.hotel_room.repositories.hotel_room_repository import HotelRoomRepository
 from apps.hotel_room.repositories.room_status_repository import RoomStatusRepository
 from apps.hotel_room.repositories.room_type_repository import RoomTypeRepository
-from core.base_service import BaseService
+from core.services.base_service import BaseService
 
 
 class HotelRoomService(BaseService[HotelRoom]):

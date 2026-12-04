@@ -19,7 +19,7 @@ from apps.hotel_room.repositories import RoomStatusRepository
 from apps.hotel_room.repositories.hotel_room_repository import HotelRoomRepository
 from apps.user.repositories import UserRepository
 from core.base_repository import BaseRepository
-from core.base_service import BaseService
+from core.services.base_service import BaseService
 
 
 class BookingService(BaseService[Booking]):
