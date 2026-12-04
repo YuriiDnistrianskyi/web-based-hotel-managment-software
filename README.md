@@ -13,12 +13,13 @@
 ### Use Case Diagram
 
 <!-- Додати Use Case Diagram -->
-![Use Case Diagram](docs/diagrams/use-case-diagram.png)
+<img width="2814" height="4256" alt="UseCase діаграма" src="https://github.com/user-attachments/assets/c267748a-3118-4751-9a5c-868e426f52aa" />
 
 ### Class Diagram
 
 <!-- Додати Class Diagram -->
-![Class Diagram](docs/diagrams/class-diagram.png)
+<img width="6116" height="3876" alt="Діаграма класів" src="https://github.com/user-attachments/assets/5494e281-3e64-4a90-9849-6eb5478886bf" />
+
 
 ## Технології
 
@@ -169,6 +170,7 @@ web-based-hotel-managment-software/
 ├── hotel_managment_software/   # Основні налаштування Django
 ├── static/                     # Статичні файли
 ├── templates/                  # HTML-шаблони
+├── media/                      # Медіафайли
 │
 ├── manage.py
 ├── requirements.txt
